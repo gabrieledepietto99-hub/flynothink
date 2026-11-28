@@ -437,3 +437,4 @@ html{scroll-padding-top:56px}
 /* hero: «Portiere,» prima riga del titolo, sottolineato in azzurro */
 .hero-title .hero-gk{display:block;font-style:normal;font-size:inherit;font-weight:600;letter-spacing:inherit;line-height:inherit;color:var(--on-ink);text-shadow:none;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:.06em;text-underline-offset:.12em;text-decoration-skip-ink:none}
 .hero-title{text-shadow:0 2px 28px rgba(5,20,43,.45)}
+@media (min-width:960px) and (max-width:1100px){.nav-links a{padding:0 9px}}
