@@ -324,3 +324,6 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .learn-bridge+.note{margin-top:20px}
 #ascolto .sec-head{max-width:900px}
 @media (max-width:899px){.story .who-photo{order:2;max-width:300px}}
+.learn .quotes{margin-top:auto;padding-top:24px;display:grid;gap:18px}
+.learn .quotes blockquote{margin:0;padding:0}
+.learn .quotes blockquote+blockquote p{border-top:0;padding-top:0}
