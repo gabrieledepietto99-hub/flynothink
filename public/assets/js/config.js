@@ -22,6 +22,9 @@ window.FNT_CONFIG = Object.freeze({
   submitEnabled: true,   // 21/11/2026: produzione, solo 18+ (fasce sotto i 18 nascoste finché la privacy non copre i minori)
   successUrl: 'grazie.html',
   requestTimeoutMs: 12000,
+  // 28/11/2026: scheda «Sono un genitore». false = mostra solo l'avviso e la mail, nessun invio.
+  // Mettere true solo dopo l'aggiornamento dell'informativa iubenda per i minori.
+  parentsEnabled: false,
   minAge: 18,              // 21/11/2026: iscrizione solo 18+ in produzione
   parentUnder: 14          // sotto i 14 anni il modulo lo compila un genitore o tutore (da validare)
 });

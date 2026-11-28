@@ -53,38 +53,64 @@
     if (bands.length) { w.addEventListener('scroll', function () { if (!ticking) { ticking = true; w.requestAnimationFrame(para); } }, { passive: true }); para(); }
   }
 
-  /* ---- modulo ---- */
+  /* ---- modulo: due schede (portiere 18+ / genitore), solo nome ed email ---- */
   var C = w.FNT_CONFIG || {}, ml = C.mailerlite || {};
   var form = d.getElementById('lead-form');
   if (!form) return;
   var $ = function (s) { return form.querySelector(s); };
-  var age = $('#f-eta'), nome = $('#f-nome'), email = $('#f-email'), parent = $('#f-genitore'), promo = $('#f-promo'), trap = $('#f-sito');
-  var lblNome = $('[data-label-nome]'), lblEmail = $('[data-label-email]');
-  var u14 = $('[data-minor="u14"]'), u18 = $('[data-minor="u18"]');
+  var tabs = Array.prototype.slice.call(form.querySelectorAll('[role=tab]'));
+  var panels = { portiere: $('#panel-portiere'), genitore: $('#panel-genitore') };
+  var parentsOn = C.parentsEnabled === true;
+  var closedBox = $('[data-parents-closed]'), openBox = $('[data-parents-open]'), common = $('[data-form-common]');
+  var nome = $('#f-nome'), email = $('#f-email'), adulto = $('#f-adulto');
+  var gNome = $('#g-nome'), gEmail = $('#g-email'), gEta = $('#g-eta'), gResp = $('#g-resp');
+  var promo = $('#f-promo'), trap = $('#f-sito');
   var btn = $('[data-submit]'), btnLabel = $('[data-submit-label]'), spin = $('[data-spinner]'), msg = $('[data-form-msg]');
-  var radios = form.querySelectorAll('input[name="interesse"]');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var touched = false, busy = false, LABEL = btnLabel.textContent;
+  var touched = false, busy = false, LABEL = btnLabel.textContent, mode = 'portiere';
 
-  function isU14() { return age.value === '12-13'; }
-  function syncAge() {
-    u14.hidden = !isU14(); u18.hidden = age.value !== '14-17';
-    lblNome.textContent = isU14() ? 'Nome del genitore o tutore' : 'Nome';
-    lblEmail.textContent = isU14() ? 'Email del genitore o tutore' : 'Email';
-    if (!isU14()) parent.checked = false;
+  closedBox.hidden = parentsOn; openBox.hidden = !parentsOn;
+  function select(name, focus) {
+    mode = name; touched = false; msg.hidden = true;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.portiere.hidden = name !== 'portiere'; panels.genitore.hidden = name !== 'genitore';
+    // senza percorso genitori attivo non c'è nulla da inviare: si nasconde la parte comune
+    common.hidden = name === 'genitore' && !parentsOn;
   }
-  function interesse() { for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value; return ''; }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].getAttribute('data-tab'), true);
+    });
+  });
+  // collegamenti «Sono un genitore» / «Ricevi info» dalle schede «Per chi è» e dal suggerimento nel modulo
+  Array.prototype.forEach.call(d.querySelectorAll('[data-tab-go]'), function (a) {
+    a.addEventListener('click', function () { select(a.getAttribute('data-tab-go')); });
+  });
+
   function setErr(id, text, input) {
     var p = d.getElementById(id); p.textContent = text; p.hidden = !text;
     if (input) input.setAttribute('aria-invalid', text ? 'true' : 'false');
   }
+  function checkName(v) { v = v.trim(); return !v ? 'Inserisci il nome.' : (v.length < 2 ? 'Il nome sembra troppo corto.' : ''); }
+  function checkMail(v) { v = v.trim(); return !v ? 'Inserisci l\'email.' : (!EMAIL_RE.test(v) ? 'Controlla l\'email: deve essere nel formato nome@email.it' : ''); }
   function validate() {
-    var errs = [];
-    var e1 = age.value ? '' : 'Seleziona la tua fascia d\'età.'; setErr('e-eta', e1, age); if (e1) errs.push(age);
-    var e2 = isU14() && !parent.checked ? 'Sotto i 14 anni il modulo deve essere compilato da un genitore o tutore.' : ''; setErr('e-genitore', e2, parent); if (e2) errs.push(parent);
-    var n = nome.value.trim(); var e3 = !n ? 'Inserisci il nome.' : (n.length < 2 ? 'Il nome sembra troppo corto.' : ''); setErr('e-nome', e3, nome); if (e3) errs.push(nome);
-    var m = email.value.trim(); var e4 = !m ? 'Inserisci l\'email.' : (!EMAIL_RE.test(m) ? 'Controlla l\'email: deve essere nel formato nome@email.it' : ''); setErr('e-email', e4, email); if (e4) errs.push(email);
-    var e5 = interesse() ? '' : 'Scegli cosa ti interessa di più.'; setErr('e-int', e5); if (e5) errs.push(radios[0]);
+    var errs = [], e;
+    if (mode === 'portiere') {
+      e = checkName(nome.value); setErr('e-nome', e, nome); if (e) errs.push(nome);
+      e = checkMail(email.value); setErr('e-email', e, email); if (e) errs.push(email);
+      e = adulto.checked ? '' : 'Per iscriverti da solo devi avere almeno 18 anni. Se sei più giovane, chiedi a un genitore.'; setErr('e-adulto', e, adulto); if (e) errs.push(adulto);
+    } else {
+      e = checkName(gNome.value); setErr('e-gnome', e, gNome); if (e) errs.push(gNome);
+      e = checkMail(gEmail.value); setErr('e-gemail', e, gEmail); if (e) errs.push(gEmail);
+      e = gEta.value ? '' : 'Seleziona l\'età di tuo figlio o tua figlia.'; setErr('e-geta', e, gEta); if (e) errs.push(gEta);
+      e = gResp.checked ? '' : 'Serve la conferma della responsabilità genitoriale.'; setErr('e-gresp', e, gResp); if (e) errs.push(gResp);
+    }
     return errs;
   }
   function show(text, isError) { msg.textContent = text; msg.hidden = false; msg.classList.toggle('is-error', !!isError); msg.focus(); }
@@ -92,13 +118,12 @@
 
   function send() {
     if (!/^\d+$/.test(String(ml.accountId)) || !/^\d+$/.test(String(ml.formId))) return Promise.reject(new Error('MailerLite non configurato'));
-    var f = ml.fields || {};
+    var f = ml.fields || {}, parent = mode === 'genitore';
     var body = new URLSearchParams();
-    body.append('fields[email]', email.value.trim());
-    body.append('fields[name]', nome.value.trim());
-    if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', age.value);
-    if (f.interesse) body.append('fields[' + f.interesse + ']', interesse());
-    if (f.compilatoDa) body.append('fields[' + f.compilatoDa + ']', isU14() ? 'genitore' : 'interessato');
+    body.append('fields[email]', (parent ? gEmail : email).value.trim());
+    body.append('fields[name]', (parent ? gNome : nome).value.trim());
+    if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', parent ? gEta.value : '18+');
+    if (f.compilatoDa) body.append('fields[' + f.compilatoDa + ']', parent ? 'genitore' : 'portiere');
     if (f.promo) body.append('fields[' + f.promo + ']', promo.checked ? 'si' : 'no');
     body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
     var ctl = 'AbortController' in w ? new AbortController() : null;
@@ -111,19 +136,19 @@
       }); });
   }
 
-  age.addEventListener('change', function () { syncAge(); if (touched) validate(); });
-  [nome, email].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
-  [parent].concat(Array.prototype.slice.call(radios)).forEach(function (i) { i.addEventListener('change', function () { if (touched) validate(); }); });
+  [nome, email, gNome, gEmail].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
+  [adulto, gEta, gResp].forEach(function (i) { i.addEventListener('change', function () { if (touched) validate(); }); });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (busy) return;
+    if (mode === 'genitore' && !parentsOn) return;
     touched = true; msg.hidden = true;
     var errs = validate();
     if (errs.length) { errs[0].focus(); return; }
     if (trap && trap.value) { w.location.assign(C.successUrl || 'grazie.html'); return; }   // bot: nessun invio
     if (C.submitEnabled !== true) {
-      show('Anteprima: il modulo è compilato correttamente, ma l\'invio è disattivato finché i nuovi campi non sono pronti in MailerLite. Nessun dato è stato inviato.');
+      show('Anteprima: il modulo è compilato correttamente, ma l\'invio è disattivato. Nessun dato è stato inviato.');
       return;
     }
     setBusy(true);
@@ -131,6 +156,6 @@
       .catch(function () { setBusy(false); show('Non siamo riusciti a completare l\'iscrizione. Riprova tra poco oppure scrivici a flynothink@gmail.com.', true); });
   });
 
-  syncAge();
+  select('portiere');
   btn.disabled = false;   // nasce disabilitato: attivo solo con JavaScript
 })();

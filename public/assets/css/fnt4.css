@@ -131,13 +131,6 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .sec-paper{background:var(--paper)}
 .sec-mist{background:var(--mist)}
 .sec-ink{background:var(--ink);color:var(--on-ink)}
-.sec-nasce{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--on-ink)}
-.nasce-bg{position:absolute;inset:0;z-index:-1}
-.nasce-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05);opacity:.32}
-.nasce-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(5,20,43,.86) 45%,rgba(5,20,43,.35) 100%),rgba(58,166,255,.16);mix-blend-mode:normal}
-.sec-nasce p:not(.eyebrow):not(.statement){color:rgba(244,246,251,.86)}
-.sec-nasce .lead{color:var(--on-ink)}
-.sec-nasce p+p{margin-top:16px}
 /* fascia fotografica a tutta larghezza: alta, scura ai bordi, con leggero parallasse */
 .band{position:relative;margin:0;height:clamp(420px,84vh,860px);background:var(--ink);overflow:hidden;isolation:isolate}
 .band picture{position:absolute;inset:-9% 0;display:block}
@@ -164,48 +157,71 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .pillar h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;line-height:1.05;margin-top:22px}
 .pillar p{color:var(--on-ink-muted);margin-top:14px}
 
-/* 04 */
-.eco{display:grid;gap:48px;align-items:center}
-@media (min-width:900px){.eco{grid-template-columns:1.05fr .95fr;gap:64px}.eco-foot{grid-column:1/-1}}
-.eco-fig{margin:0}
-.eco-svg{width:100%;max-width:480px;margin:0 auto;overflow:visible}
-.eco-orbit{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 7}
-.eco-ln{stroke:var(--blue);stroke-width:1.5}
-.eco-node{fill:var(--paper);stroke:var(--blue);stroke-width:2.5}
-.eco-l{font:600 18px "Space Grotesk",sans-serif;fill:var(--text);letter-spacing:.01em}
-.eco-core{fill:var(--ink)}
-.eco-mark{color:var(--paper)}
-.eco-foot{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.015em;line-height:1.35;font-weight:500;border-top:1px solid var(--line);padding-top:32px;max-width:none}
-
-/* 05 */
-.exp-grid{display:grid;gap:16px}
-@media (min-width:860px){.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-.exp{background:var(--paper);border-radius:var(--radius);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:16px;border:1px solid var(--line)}
-.exp-kind{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.exp-kind span{color:var(--blue-ink);margin-right:8px}
-.exp h3{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;line-height:1.02}
-.exp-claim{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
-.exp p:not(.exp-kind):not(.exp-claim){color:var(--muted)}
-.steps,.chips{list-style:none;margin:auto 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--mist);color:var(--text)}
-.steps{counter-reset:s;display:grid;gap:0}
-.steps li{counter-increment:s;position:relative;display:flex;align-items:center;gap:14px;min-height:40px;font-size:15px;font-weight:500}
-.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--on-blue);font-size:12px;font-weight:600;position:relative;z-index:1}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:28px;bottom:-12px;width:1px;background:rgba(58,166,255,.35)}
-.note{margin-top:28px;font-size:15px;color:var(--muted);max-width:60ch}
-
-/* 07 */
-.who{display:grid;gap:36px}
-@media (min-width:900px){.who{grid-template-columns:360px 1fr;column-gap:72px;row-gap:48px}.who-head{grid-column:1/-1}.who-text{align-self:center}}
-.who-photo{margin:0;border-radius:var(--radius);overflow:hidden;max-width:360px;background:var(--mist)}
+/* 03 · la mia storia */
+.story{display:grid;gap:40px}
+@media (min-width:900px){.story{grid-template-columns:360px 1fr;column-gap:80px;align-items:center}}
+.who-photo{margin:0;border-radius:var(--radius);overflow:hidden;max-width:360px;background:var(--ink-2)}
 .who-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.who-name{font-size:26px;font-weight:600;letter-spacing:-.02em}
-.who-role{color:#2B3346;font-weight:500;margin:6px 0 22px}
-.who-text p+p{margin-top:16px}
-.who-text p:not(.who-name):not(.who-role):not(.who-vision){color:var(--muted);max-width:60ch}
-.who-vision{font-weight:600;padding-top:22px;border-top:1px solid var(--line);margin-top:26px!important}
-.who-vision a{color:var(--blue-ink);margin-left:6px;white-space:nowrap}
+.story-text .h-xl{margin-bottom:30px}
+.story-text p:not(.eyebrow):not(.story-close):not(.story-sign){color:rgba(244,246,251,.84);max-width:60ch}
+.story-text p+p{margin-top:16px}
+.story-close{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-top:36px!important;padding-top:28px;border-top:1px solid var(--ink-line);max-width:32ch}
+.story-close::before{content:"";display:block;width:56px;height:2px;background:var(--blue);margin:-29px 0 27px}
+.story-sign{display:flex;flex-direction:column;gap:4px;margin-top:28px!important}
+.story-sign strong{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;font-weight:600}
+.story-sign span{font-size:14px;color:var(--on-ink-muted)}
+
+/* 04 · assessment: percorso in quattro tappe */
+.path{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+@media (min-width:900px){.path{grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;gap:clamp(20px,2.4vw,32px)}}
+.path-step{position:relative;padding:28px 0 30px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.path-step{padding:26px 0 0;border-bottom:0;border-top:1px solid var(--line)}.path-step::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:2px;background:var(--blue)}}
+.path-meta{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.path-meta span{color:var(--blue-ink);margin-right:10px}
+.path-step h3{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+.path-step p:not(.path-meta){color:var(--muted);margin-top:12px}
+.takeaway{margin-top:clamp(40px,5vw,64px);background:var(--ink);color:var(--on-ink);border-radius:var(--radius);padding:clamp(26px,4vw,44px);display:grid;gap:18px}
+@media (min-width:900px){.takeaway{grid-template-columns:280px 1fr;gap:48px;align-items:start}}
+.takeaway-t{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.takeaway ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.takeaway li{position:relative;padding-left:30px;font-size:clamp(17px,1.6vw,19px);line-height:1.45}
+.takeaway li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--blue)}
+#assessment .note{margin-top:24px}
+#assessment .btn{margin-top:30px}
+
+/* 05 · stato dei pilastri */
+.pillars-lead{color:var(--on-ink-muted)}
+.status{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:22px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-ink-muted);border:1px solid var(--ink-line);border-radius:999px;padding:6px 12px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.status.is-on{color:var(--blue-soft);border-color:rgba(58,166,255,.4)}
+.status.is-on::before{background:var(--blue);border-color:var(--blue)}
+.pillar .status+h3{margin-top:16px}
+
+/* 06 · cosa ho imparato */
+.learn-grid{display:grid;gap:16px}
+@media (min-width:860px){.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.learn{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(26px,3.6vw,40px);display:flex;flex-direction:column}
+.learn-n{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--blue-ink)}
+.learn h3{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.03em;line-height:1.08;margin-top:14px}
+.learn>p:not(.learn-n){color:var(--muted);margin-top:14px}
+.learn blockquote{margin:auto 0 0;padding-top:24px}
+.learn blockquote p{margin-top:0;padding-top:20px;border-top:1px solid var(--line);font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(18px,1.8vw,21px);font-weight:500;letter-spacing:-.01em;line-height:1.35;color:var(--text)}
+.learn cite{display:block;margin-top:10px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.learn-bridge{margin-top:clamp(36px,4vw,56px);font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.3;max-width:40ch}
+.learn-bridge a{color:var(--blue-ink);text-underline-offset:5px}
+
+/* 07 · per chi è */
+.who-grid{display:grid;gap:16px}
+@media (min-width:900px){.who-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.aud{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:#fff}
+.aud:first-child{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.aud-k{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink)}
+.aud:first-child .aud-k{color:var(--blue-soft)}
+.aud h3{font-size:clamp(22px,2vw,26px);letter-spacing:-.025em;line-height:1.15}
+.aud p:not(.aud-k){color:var(--muted)}
+.aud:first-child p:not(.aud-k){color:var(--on-ink-muted)}
+.aud-link{margin-top:auto;padding-top:16px;font-weight:600;color:var(--blue-ink);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:flex-end}
+.aud:first-child .aud-link{color:var(--blue-soft)}
 
 /* 08 · modulo */
 .join{display:grid;gap:48px}
@@ -241,6 +257,17 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .form-msg.is-error{background:#FDECEA;color:#8A1C12}
 .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(5,20,43,.3);border-top-color:var(--on-blue);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+/* schede del modulo */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--mist)}
+.tabs button{font:600 15px/1.2 "Space Grotesk",system-ui,sans-serif;min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(11,16,32,.12)}
+.panel,.form-common,[data-parents-open]{display:flex;flex-direction:column;gap:20px}
+.minor-hint{font-size:14px;color:var(--muted)}
+.inline-link{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--blue-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.minor a{color:var(--blue-ink);font-weight:600}
+.pill-live{display:inline-flex;align-items:center;gap:10px}
+.pill-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(58,166,255,.22)}
 
 /* 09 · FAQ */
 .faq{margin-top:44px;border-top:1px solid var(--line)}
@@ -293,3 +320,7 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .ty-h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin-top:56px}
 .ty-p{color:var(--on-ink-muted);margin-top:12px;max-width:56ch}
 .ty-back{margin-top:40px}
+@media (min-width:900px){.path-meta{min-height:2.9em}}
+.learn-bridge+.note{margin-top:20px}
+#ascolto .sec-head{max-width:900px}
+@media (max-width:899px){.story .who-photo{order:2;max-width:300px}}
