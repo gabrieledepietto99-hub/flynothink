@@ -327,3 +327,110 @@ h1,h2,h3{margin:0;font-weight:600;font-family:"Space Grotesk",system-ui,sans-ser
 .learn .quotes{margin-top:auto;padding-top:24px;display:grid;gap:18px}
 .learn .quotes blockquote{margin:0;padding:0}
 .learn .quotes blockquote+blockquote p{border-top:0;padding-top:0}
+
+/* =====================================================================
+   FNT 4.2 · stile sobrio (anteprima): meno elementi decorativi, più aria,
+   tipografia grande e pulita, superfici morbide. Stessi colori del logo.
+   ===================================================================== */
+:root{--radius:28px;--sec:clamp(96px,12vw,168px)}
+body{font-size:17px;line-height:1.55;letter-spacing:-.003em}
+
+/* sopratitoli: frase breve in azzurro, senza maiuscolo spaziato */
+.eyebrow{font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:-.01em;text-transform:none;margin-bottom:14px}
+.h-xl{font-size:clamp(40px,5.4vw,80px);line-height:1.04;letter-spacing:-.04em;font-weight:600}
+.h-lg{font-size:clamp(34px,4.2vw,60px);line-height:1.06;letter-spacing:-.035em;font-weight:600}
+.lead{font-size:clamp(19px,1.9vw,24px);line-height:1.42;letter-spacing:-.012em;color:var(--muted);margin-top:24px}
+.sec-ink .lead{color:var(--on-ink-muted)}
+.note{font-size:14px;line-height:1.5}
+
+/* intestazioni di sezione centrate */
+.sec-head{max-width:900px;margin:0 auto clamp(48px,6vw,88px);text-align:center}
+.sec-head .lead{margin-left:auto;margin-right:auto;max-width:40ch}
+#ascolto .sec-head{max-width:960px}
+
+/* pulsanti più discreti */
+.btn{min-height:48px;padding:0 24px;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.btn-sm{min-height:36px;padding:0 16px;font-size:14px}
+.btn-blue:hover{background:#5CB6FF}
+
+/* barra: sottile e traslucida, voci senza contenitore */
+.nav-in{height:56px}
+.brand-logo{height:26px}
+.nav-links{gap:2px;font-size:14px;background:none!important;border:0!important;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav-links a{min-height:36px;padding:0 14px;color:rgba(244,246,251,.72);background:none!important}
+.nav-links a:hover{color:#fff}
+.nav-links a[aria-current]{color:#fff;background:none!important}
+.nav.is-light .nav-links a{color:rgba(11,16,32,.62)}
+.nav.is-light .nav-links a:hover,.nav.is-light .nav-links a[aria-current]{color:var(--text)}
+.nav.is-solid{background:rgba(5,20,43,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.nav.is-light{background:rgba(244,246,251,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+html{scroll-padding-top:56px}
+
+/* hero: «portieri» grande e sottolineato */
+.hero-kicker{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-.01em;color:var(--on-ink-muted);margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .32em}
+.hero-gk{font-size:clamp(40px,4.6vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--on-ink);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:.07em;text-underline-offset:.14em}
+.hero-title{font-weight:600}
+@media (prefers-reduced-motion:no-preference){.hero-kicker{animation:heroUp .9s cubic-bezier(.2,.7,.2,1) both}}
+
+/* il bisogno: elenco più leggero */
+.nonsempre{border-top:0;margin-top:24px}
+.nonsempre li{border-bottom:0;padding:14px 0 14px 28px;position:relative;color:var(--text)}
+.nonsempre li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.manca{font-size:clamp(19px,1.9vw,22px)}
+
+/* storia: niente barretta decorativa */
+.story-close{border-top:0;padding-top:0;margin-top:40px!important}
+.story-close::before{display:none}
+.who-photo{border-radius:var(--radius)}
+
+/* assessment: quattro schede chiare */
+.path{gap:16px;border-top:0}
+@media (min-width:900px){.path{gap:20px}}
+.path-step{background:#fff;border-radius:var(--radius);padding:clamp(28px,3vw,40px);border:0;border-top:0!important}
+.path-step::before{display:none}
+.path-meta{text-transform:none;letter-spacing:-.005em;font-size:14px;font-weight:500;min-height:0!important}
+.path-meta span{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--blue-ink)}
+.path-step h3{margin-top:22px;font-size:clamp(24px,2.2vw,30px)}
+.takeaway{border-radius:var(--radius);margin-top:20px}
+.takeaway li::before{width:8px;height:8px;border-radius:50%;top:.55em}
+#assessment .note,#assessment>.wrap>.btn{display:block;width:fit-content;margin-left:auto;margin-right:auto;text-align:center}
+#assessment .note{max-width:68ch;margin-top:40px}
+#assessment>.wrap>.btn{margin-top:28px}
+@media (min-width:900px){.path-meta{min-height:3.2em!important}}
+
+/* pilastri: superfici morbide, numeri piccoli, stato discreto */
+.pillars{gap:16px}
+@media (min-width:860px){.pillars{gap:20px}}
+.pillar{background:var(--ink-2);border:0;border-radius:var(--radius);padding:clamp(30px,3.2vw,44px)}
+.pillar::before{display:none}
+.pillar-n{font-size:14px;font-weight:600;letter-spacing:0;line-height:1;color:var(--blue-soft);-webkit-text-stroke:0}
+.status{border:0;padding:0;margin-top:44px;text-transform:none;letter-spacing:-.005em;font-size:14px;font-weight:500}
+.pillar h3{font-size:clamp(28px,2.6vw,36px)}
+
+/* cosa ho imparato e per chi è: schede bianche senza bordo */
+.learn,.aud{border:0;border-radius:var(--radius)}
+.learn{background:#fff}
+.learn-n{letter-spacing:0;font-size:14px}
+.learn .quotes blockquote:first-child p{border-top:1px solid var(--line)}
+.learn cite{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+.learn-bridge,#ascolto .note{margin-left:auto;margin-right:auto;text-align:center}
+.learn-bridge{max-width:34ch;margin-top:clamp(56px,6vw,88px)}
+#perchi{background:var(--mist)}
+.aud-k{text-transform:none;letter-spacing:-.005em;font-size:15px}
+
+/* modulo */
+.form{border-radius:var(--radius)}
+.join-steps li::before{border-color:rgba(244,246,251,.22)}
+
+/* FAQ e comparsa più leggera */
+.faq summary{font-size:clamp(18px,1.8vw,21px);font-weight:500}
+.js-motion .rv.pre{transform:translateY(12px)}
+.js-motion .rv{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hero-kicker{color:rgba(244,246,251,.9);text-shadow:0 1px 18px rgba(5,20,43,.55)}
+.hero-gk{text-shadow:0 2px 24px rgba(5,20,43,.45)}
+#assessment>.wrap>.btn{display:flex}
+#assessment .sec-head{max-width:1040px}
+.band-cap span{text-transform:none;letter-spacing:-.005em;font-size:14px}
+.aud-link,.learn-bridge a{text-decoration:none}
+.aud-link:hover,.learn-bridge a:hover{text-decoration:underline}
+.aud-link::after{content:"\00a0›"}
