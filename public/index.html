@@ -297,7 +297,7 @@
     <form class="form" id="lead-form" novalidate>
       <div class="tabs" role="tablist" aria-label="Chi compila il modulo">
         <button type="button" role="tab" id="tab-portiere" aria-controls="panel-portiere" aria-selected="true" data-tab="portiere">Sono un portiere</button>
-        <button type="button" role="tab" id="tab-genitore" aria-controls="panel-genitore" aria-selected="false" tabindex="-1" data-tab="genitore">Sono un genitore</button>
+        <button type="button" role="tab" id="tab-genitore" aria-controls="panel-genitore" aria-selected="false" tabindex="-1" data-tab="genitore">Sono minorenne o genitore</button>
       </div>
 
       <div class="panel" id="panel-portiere" role="tabpanel" aria-labelledby="tab-portiere">
@@ -316,7 +316,7 @@
           <label for="f-adulto">Ho almeno 18 anni.</label>
         </div>
         <p class="err" id="e-adulto" hidden></p>
-        <p class="minor-hint">Hai meno di 18 anni? Chiedi a un genitore di compilare la scheda <button type="button" class="inline-link" data-tab-go="genitore">Sono un genitore</button>.</p>
+        <p class="minor-hint">Hai meno di 18 anni? Apri la scheda <button type="button" class="inline-link" data-tab-go="genitore">Sono minorenne o genitore</button> e compilala insieme a un genitore.</p>
       </div>
 
       <div class="panel" id="panel-genitore" role="tabpanel" aria-labelledby="tab-genitore" hidden>
@@ -325,6 +325,24 @@
           <p>Stiamo aggiornando l'informativa privacy per coinvolgere in sicurezza i portieri minorenni, con il consenso dei genitori. Nel frattempo puoi scriverci a <a href="mailto:flynothink@gmail.com?subject=Genitore%20di%20un%20portiere%20%C2%B7%20FNT">flynothink@gmail.com</a>: ti rispondiamo noi.</p>
         </div>
         <div data-parents-open hidden>
+          <p class="parent-intro">Sotto i 18 anni l'iscrizione la fa un genitore. Compilatela insieme: le email arriveranno solo al genitore.</p>
+          <p class="parent-step">Il portiere</p>
+          <div class="field">
+            <label for="g-figlio">Nome di tuo figlio o tua figlia</label>
+            <input id="g-figlio" name="g_figlio" type="text" autocomplete="off" aria-describedby="e-gfiglio">
+            <p class="err" id="e-gfiglio" hidden></p>
+          </div>
+          <div class="field">
+            <label for="g-eta">Età</label>
+            <select id="g-eta" name="g_eta" aria-describedby="e-geta">
+              <option value="">Seleziona</option>
+              <option value="12-13">12–13 anni</option>
+              <option value="14-15">14–15 anni</option>
+              <option value="16-17">16–17 anni</option>
+            </select>
+            <p class="err" id="e-geta" hidden></p>
+          </div>
+          <p class="parent-step">Il genitore</p>
           <div class="field">
             <label for="g-nome">Nome del genitore</label>
             <input id="g-nome" name="g_nome" type="text" autocomplete="given-name" aria-describedby="e-gnome">
@@ -335,19 +353,9 @@
             <input id="g-email" name="g_email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-gemail">
             <p class="err" id="e-gemail" hidden></p>
           </div>
-          <div class="field">
-            <label for="g-eta">Età di tuo figlio o tua figlia</label>
-            <select id="g-eta" name="g_eta" aria-describedby="e-geta">
-              <option value="">Seleziona</option>
-              <option value="12-13">12–13 anni</option>
-              <option value="14-15">14–15 anni</option>
-              <option value="16-17">16–17 anni</option>
-            </select>
-            <p class="err" id="e-geta" hidden></p>
-          </div>
           <div class="check">
             <input type="checkbox" id="g-resp" name="g_resp" aria-describedby="e-gresp">
-            <label for="g-resp">Sono il genitore o chi esercita la responsabilità genitoriale.</label>
+            <label for="g-resp">Sono il genitore o chi esercita la responsabilità genitoriale, ho letto l'<a href="informativa-genitori.html" target="_blank" rel="noopener">informativa per i genitori</a> e acconsento al trattamento dei dati di mio figlio o mia figlia.</label>
           </div>
           <p class="err" id="e-gresp" hidden></p>
         </div>

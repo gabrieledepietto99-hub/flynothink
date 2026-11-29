@@ -15,7 +15,7 @@ window.FNT_CONFIG = Object.freeze({
     accountId: '2722839',
     formId: '201751821070370540',     // modulo embedded «FNT Landing», gruppo «FNT · Lista d'attesa», double opt-in attivo
     // Nomi dei campi personalizzati in MailerLite (Subscribers → Fields). null = campo non ancora creato: non viene inviato.
-    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: null, promo: 'consenso_promozionale' })
+    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: null, nomeFiglio: null, promo: 'consenso_promozionale' })  // compilatoDa e nomeFiglio: da creare in MailerLite (compilato_da, nome_figlio)
   }),
   // FNT 4.0 (anteprima, 21/11/2026): invio spento finché i campi qui sopra non esistono in MailerLite
   // e non è validato il percorso per i minorenni. Con false il modulo verifica i dati ma non invia nulla.
@@ -24,7 +24,7 @@ window.FNT_CONFIG = Object.freeze({
   requestTimeoutMs: 12000,
   // 28/11/2026: scheda «Sono un genitore». false = mostra solo l'avviso e la mail, nessun invio.
   // Mettere true solo dopo l'aggiornamento dell'informativa iubenda per i minori.
-  parentsEnabled: false,
+  parentsEnabled: true,   // 29/11/2026: attiva SOLO in anteprima; in produzione dopo campi MailerLite + informativa verificata
   minAge: 18,              // 21/11/2026: iscrizione solo 18+ in produzione
   parentUnder: 14          // sotto i 14 anni il modulo lo compila un genitore o tutore (da validare)
 });
