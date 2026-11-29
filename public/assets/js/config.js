@@ -15,7 +15,7 @@ window.FNT_CONFIG = Object.freeze({
     accountId: '2722839',
     formId: '201751821070370540',     // modulo embedded «FNT Landing», gruppo «FNT · Lista d'attesa», double opt-in attivo
     // Nomi dei campi personalizzati in MailerLite (Subscribers → Fields). null = campo non ancora creato: non viene inviato.
-    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: null, nomeFiglio: null, promo: 'consenso_promozionale' })  // compilatoDa e nomeFiglio: da creare in MailerLite (compilato_da, nome_figlio)
+    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: 'compilato_da', nomeFiglio: 'nome_figlio', promo: 'consenso_promozionale' })  // 29/11/2026: compilato_da e nome_figlio creati in MailerLite
   }),
   // FNT 4.0 (anteprima, 21/11/2026): invio spento finché i campi qui sopra non esistono in MailerLite
   // e non è validato il percorso per i minorenni. Con false il modulo verifica i dati ma non invia nulla.
