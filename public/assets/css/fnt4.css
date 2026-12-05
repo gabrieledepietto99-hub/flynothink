@@ -571,3 +571,15 @@ html{scroll-padding-top:56px}
 .closing .btn{margin-top:28px;width:100%}
 @media (min-width:600px){.closing .btn{width:auto}}
 @media (min-width:900px){.closing-in{align-items:center;text-align:center}}
+
+/* hero: chi ti ascolta */
+.hero-who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;line-height:1.35;color:var(--on-ink-muted)}
+.hero-who img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1.5px solid rgba(244,246,251,.5)}
+.hero-who strong{color:var(--on-ink);font-weight:600}
+@media (min-width:960px){.hero-who{grid-column:1;margin-top:18px}}
+/* grazie: prenotazione */
+.ty-book{margin-top:20px;background:var(--ink);color:#fff;width:100%}
+.ty-book:hover{background:var(--ink-2)}
+@media (min-width:600px){.ty-book{width:auto}}
+.ty-box .ty-small{margin-top:14px;font-size:14px;color:rgba(5,20,43,.78)}
+@media (max-width:767px){.hero .facts{order:1}.hero .cta-row{order:2}.hero-who{order:3}}
