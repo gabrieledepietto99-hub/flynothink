@@ -604,3 +604,80 @@ html{scroll-padding-top:56px}
 }
 #dopo .next{margin-top:12px}
 @media (min-width:960px){#dopo .next{margin-top:20px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:64px;align-items:start}#dopo .next .next-meta{grid-column:1}#dopo .next h3{grid-column:1;margin-top:10px}#dopo .next p:not(.next-meta){grid-column:2;grid-row:1/3;margin-top:0}}
+
+/* il metodo: quattro schede che scorrono in orizzontale, con un piccolo disegno ciascuna */
+.method{display:block!important;padding:clamp(24px,4vw,56px) 0 clamp(24px,4vw,48px);overflow:hidden}
+.method>*{padding-left:clamp(22px,4vw,56px);padding-right:clamp(22px,4vw,56px)}
+.method-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.mt-ctrl{display:flex;align-items:center;gap:8px}
+.mt-count{font-family:"Space Grotesk",system-ui,sans-serif;font-size:14px;color:var(--on-ink-muted);margin-right:8px;font-variant-numeric:tabular-nums}
+.mt-count span{color:var(--on-ink);font-weight:600}
+.mt-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,246,251,.25);background:transparent;color:var(--on-ink);display:grid;place-items:center;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),opacity .2s}
+.mt-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mt-btn:hover:not(:disabled){background:rgba(244,246,251,.08);border-color:var(--on-ink)}
+.mt-btn:disabled{opacity:.3;cursor:default}
+.mt-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px}
+.mt-bar span{height:3px;border-radius:3px;background:rgba(244,246,251,.14);position:relative;overflow:hidden}
+.mt-bar span::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.mt-bar span.is-on::after{transform:none}
+.mt-track{list-style:none;margin:20px 0 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(22px,4vw,56px);-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.mt-track::-webkit-scrollbar{display:none}
+.mt-track:focus-visible{outline-offset:-4px}
+.mt-card{flex:0 0 84%;scroll-snap-align:start;background:var(--ink-2);border-radius:22px;padding:18px 20px 24px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+@media (min-width:600px){.mt-card{flex-basis:58%}}
+@media (min-width:960px){.mt-card{flex-basis:38%;padding:22px 26px 30px}}
+.is-ready .mt-card:not(.is-active){opacity:.5;transform:scale(.97)}
+.mt-art{display:block;width:100%;height:auto;border-radius:16px;background:radial-gradient(120% 100% at 50% 0%,rgba(58,166,255,.12),rgba(58,166,255,.02));margin-bottom:18px}
+.mt-n{font-family:"Space Grotesk",system-ui,sans-serif;font-size:14px;font-weight:600;color:var(--blue)}
+.mt-card h4{margin:6px 0 0;font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(21px,2vw,26px);font-weight:600;letter-spacing:-.02em}
+.mt-card p:not(.mt-n){color:var(--on-ink-muted);margin-top:8px}
+.method .method-out{margin-top:20px;padding-top:0;border-top:0}
+
+/* disegni: stato finale di base (senza JS o con «riduci movimento») */
+.mt-art *{transform-box:fill-box}
+.a-bub{fill:none;stroke:rgba(244,246,251,.4);stroke-width:2;stroke-linejoin:round}
+.a-bub2{fill:rgba(58,166,255,.16);stroke:var(--blue);stroke-width:2}
+.a-wave rect{fill:var(--blue);transform-origin:center}
+.a-dot{fill:var(--blue)}
+.g-track,.g-fill{fill:none;stroke-width:10;stroke-linecap:round}
+.g-track{stroke:rgba(244,246,251,.14)}
+.g-fill{stroke:var(--blue);stroke-dasharray:189;stroke-dashoffset:70}
+.g-ticks path{stroke:rgba(244,246,251,.35);stroke-width:2;stroke-linecap:round}
+.g-needle{transform-box:view-box;transform-origin:100px 104px;transform:rotate(35deg)}
+.g-needle path{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.g-needle circle{fill:var(--blue)}
+.wh-g{fill:rgba(244,246,251,.04);stroke:rgba(244,246,251,.3);stroke-width:1.2;stroke-dasharray:3 3}
+.wh-n{fill:rgba(58,166,255,.78);stroke:var(--ink-2);stroke-width:1.5;transform-box:view-box;transform-origin:100px 64px}
+.wh-c{fill:var(--on-ink)}
+.s-stairs{fill:none;stroke:rgba(244,246,251,.3);stroke-width:3;stroke-linejoin:round}
+.s-path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:4 6}
+.s-goal{fill:var(--blue)}
+.s-ring{fill:none;stroke:var(--blue);stroke-width:2;transform-origin:center;opacity:0}
+.s-start{fill:var(--on-ink)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* partenza */
+  .is-ready .g-fill{stroke-dashoffset:189;transition:stroke-dashoffset 1.1s var(--ease)}
+  .is-ready .g-needle{transform:rotate(-85deg);transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)}
+  .is-ready .wh-n{transform:scale(0);transition:transform .7s var(--ease) var(--d,0ms)}
+  .is-ready .s-path{stroke-dashoffset:60;stroke-dasharray:60;transition:stroke-dashoffset 1s var(--ease)}
+  .is-ready .s-goal{transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1) .7s}
+  /* arrivo, solo per la scheda attiva e quando la sezione è visibile */
+  .is-seen .is-active .g-fill{stroke-dashoffset:70}
+  .is-seen .is-active .g-needle{transform:rotate(35deg)}
+  .is-seen .is-active .wh-n{transform:none}
+  .is-seen .is-active .s-path{stroke-dashoffset:0}
+  .is-seen .is-active .s-goal{transform:none}
+  .is-seen .is-active .s-ring{animation:ring 1.8s ease-out 1.2s infinite}
+  .is-seen .is-active .a-wave rect{animation:wave 1s ease-in-out infinite alternate}
+  .is-seen .is-active .a-wave rect:nth-child(2){animation-delay:.15s}
+  .is-seen .is-active .a-wave rect:nth-child(3){animation-delay:.3s}
+  .is-seen .is-active .a-wave rect:nth-child(4){animation-delay:.45s}
+  .is-seen .is-active .a-wave rect:nth-child(5){animation-delay:.6s}
+  .is-seen .is-active .a-dot{animation:blink 1.2s ease-in-out infinite}
+  .is-seen .is-active .a-dot:nth-of-type(2){animation-delay:.2s}
+  .is-seen .is-active .a-dot:nth-of-type(3){animation-delay:.4s}
+  @keyframes wave{from{transform:scaleY(.45)}to{transform:scaleY(1.1)}}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+}
