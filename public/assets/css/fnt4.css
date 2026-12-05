@@ -467,3 +467,107 @@ html{scroll-padding-top:56px}
 .parent-intro{font-size:15px;color:var(--muted)}
 .parent-step{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--blue-ink);margin-bottom:-8px}
 .check label a{color:var(--blue-ink);font-weight:600}
+
+/* =====================================================================
+   FNT 4.3 · telefono prima di tutto (anteprima)
+   Regole di base pensate per 360–430 px, poi si allargano con min-width.
+   ===================================================================== */
+:root{--sec:clamp(64px,9vw,152px)}
+.h-xl{font-size:clamp(32px,5.4vw,76px)}
+.h-lg{font-size:clamp(28px,4.2vw,56px)}
+.lead{font-size:clamp(18px,1.9vw,23px)}
+/* intestazioni: allineate a sinistra sul telefono, centrate da tablet */
+.sec-head{text-align:left;margin:0 0 clamp(32px,6vw,80px)}
+.sec-head .lead{margin-left:0}
+@media (min-width:900px){.sec-head{text-align:center;margin-left:auto;margin-right:auto}.sec-head .lead{margin-left:auto}}
+
+/* hero */
+.hero-photo{height:58svh}
+.ai-tag{position:absolute;top:auto;right:12px;bottom:auto;top:calc(56px + 10px);font-size:11px;padding:3px 8px;background:rgba(5,20,43,.5);color:rgba(244,246,251,.85);border-radius:6px;z-index:2}
+.hero-in{padding-top:44svh;padding-bottom:32px}
+.hero-title{font-size:clamp(42px,11.5vw,96px);line-height:1;max-width:none}
+.hero-lead{font-size:17px;line-height:1.5;margin-top:18px;color:rgba(244,246,251,.92)}
+.hero-lead strong{color:#fff;font-weight:600}
+.facts{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:500;line-height:1;padding:8px 12px;border-radius:999px;background:rgba(244,246,251,.08);border:1px solid rgba(244,246,251,.18);color:var(--on-ink)}
+.facts li:first-child{background:rgba(58,166,255,.16);border-color:rgba(58,166,255,.5);color:#BFE1FF}
+.hero .cta-row{margin-top:22px}
+.hero .cta-row .btn{flex:1 1 100%}
+@media (min-width:768px){
+  .hero-photo{height:70%}
+  .hero-in{padding-top:120px;padding-bottom:clamp(40px,7vh,80px)}
+  .hero .cta-row .btn{flex:0 0 auto}
+  .ai-tag{right:var(--gutter);top:80px;font-size:12px}
+}
+@media (min-width:960px){
+  .hero-title{font-size:clamp(56px,min(6.4vw,10vh),104px)}
+  .hero-side{grid-template-columns:minmax(0,1fr) auto}
+  .hero-lead{font-size:clamp(18px,1.5vw,21px);max-width:48ch}
+  .facts{grid-column:1}
+  .hero .cta-row{grid-row:1/3}
+}
+
+/* il bisogno: più corto */
+.manca{margin-top:28px}
+.soli{margin-top:36px}
+.statement{margin-top:36px;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.03em;line-height:1.15}
+.statement span{display:block;color:var(--muted)}
+
+/* come funziona: quattro passi */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.step{background:#fff;border-radius:var(--radius);padding:24px 24px 26px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline}
+.step-n{grid-row:1/3;font-family:"Space Grotesk",system-ui,sans-serif;font-size:14px;font-weight:600;color:var(--blue-ink)}
+.step h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.025em;line-height:1.15}
+.step p:not(.step-n){grid-column:2;color:var(--muted);margin-top:8px}
+@media (min-width:1040px){.step{display:block;padding:32px}.step h3{margin-top:28px}}
+#come .note{margin-top:24px;color:var(--muted)}
+.sec-cta{margin-top:24px;width:100%}
+@media (min-width:600px){.sec-cta{width:auto}}
+@media (min-width:900px){#come .note{text-align:center}#come .sec-cta{display:flex;width:fit-content;margin:28px auto 0}}
+
+/* modulo: subito utilizzabile sul telefono */
+.join{gap:32px}
+.join-steps{margin-top:24px}
+@media (max-width:959px){.join-text .lead{margin-top:16px}}
+
+/* fascia foto più bassa sul telefono */
+@media (max-width:767px){.band{height:46svh;min-height:320px}}
+
+/* dopo la start call */
+.next-grid{display:grid;gap:12px}
+@media (min-width:860px){.next-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.next{background:#fff;border-radius:var(--radius);padding:clamp(26px,3.2vw,40px)}
+.next-meta{font-size:14px;font-weight:500;color:var(--blue-ink)}
+.next h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.08;margin-top:14px}
+.next p:not(.next-meta){color:var(--muted);margin-top:12px}
+#dopo{background:var(--mist)}
+#dopo .note{margin-top:24px;color:var(--muted);max-width:68ch}
+@media (min-width:900px){#dopo .note{text-align:center;margin-left:auto;margin-right:auto}}
+
+/* pilastri più compatti sul telefono */
+.status{margin-top:20px}
+@media (min-width:860px){.status{margin-top:44px}}
+.pillar{padding:26px}
+
+/* cosa ho imparato: sul telefono le schede scorrono di lato (una schermata invece di cinque) */
+@media (max-width:859px){
+  .learn-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter) 8px;scroll-padding:0 var(--gutter);scrollbar-width:none}
+  .learn-grid::-webkit-scrollbar{display:none}
+  .learn{flex:0 0 86%;scroll-snap-align:start;padding:24px}
+  .learn .quotes blockquote+blockquote{display:none}
+  .learn-grid:focus-visible{outline-offset:-2px}
+}
+.learn-bridge{margin-top:clamp(36px,6vw,88px);text-align:left;margin-left:0}
+@media (min-width:900px){.learn-bridge{text-align:center;margin-left:auto}}
+#ascolto .note{text-align:left}
+@media (min-width:900px){#ascolto .note{text-align:center}}
+
+/* ultimo invito */
+.closing{padding:clamp(64px,8vw,120px) 0}
+.closing-in{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.closing .lead{margin-top:12px;color:var(--on-ink-muted)}
+.closing .btn{margin-top:28px;width:100%}
+@media (min-width:600px){.closing .btn{width:auto}}
+@media (min-width:900px){.closing-in{align-items:center;text-align:center}}
