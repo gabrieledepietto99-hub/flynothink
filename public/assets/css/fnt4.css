@@ -688,3 +688,7 @@ html{scroll-padding-top:56px}
 .mt-play .i-play{display:none;fill:currentColor;stroke:none}
 .is-paused .mt-play .i-play{display:block}
 .is-paused .mt-play .i-pause{display:none}
+.is-playing .mt-bar span.is-cur.is-run::after{animation-duration:6s}
+.mt-bar span.is-cur::after{transform:none}
+.is-playing .mt-bar span.is-cur::after{transform:scaleX(0)}
+.is-playing .mt-bar span.is-cur.is-run::after{animation-name:mtfill;animation-timing-function:linear;animation-fill-mode:forwards}
