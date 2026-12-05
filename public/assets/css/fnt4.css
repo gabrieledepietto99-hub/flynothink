@@ -681,3 +681,10 @@ html{scroll-padding-top:56px}
   @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
   @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
 }
+/* metodo: barra che si riempie durante lo scorrimento automatico */
+.mt-bar span.is-cur::after{transform:none}
+.is-playing .mt-bar span.is-cur.is-run::after{animation:mtfill 5s linear forwards}
+@keyframes mtfill{from{transform:scaleX(0)}to{transform:none}}
+.mt-play .i-play{display:none;fill:currentColor;stroke:none}
+.is-paused .mt-play .i-play{display:block}
+.is-paused .mt-play .i-pause{display:none}
