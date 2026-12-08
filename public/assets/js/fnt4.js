@@ -154,7 +154,11 @@
       return;
     }
     setBusy(true);
-    send().then(function () { w.location.assign(C.successUrl || 'grazie.html'); })
+    send().then(function () {
+        /* solo per precompilare la richiesta della community nella pagina di ringraziamento; resta nella scheda e si cancella alla chiusura */
+        try { var par = mode === 'genitore'; sessionStorage.setItem('fnt_lead', JSON.stringify({ nome: (par ? gNome : nome).value.trim(), email: (par ? gEmail : email).value.trim() })); } catch (e) {}
+        w.location.assign(C.successUrl || 'grazie.html');
+      })
       .catch(function () { setBusy(false); show('Non siamo riusciti a completare l\'iscrizione. Riprova tra poco oppure scrivici a flynothink@gmail.com.', true); });
   });
 

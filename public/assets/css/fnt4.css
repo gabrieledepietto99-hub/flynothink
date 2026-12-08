@@ -703,3 +703,18 @@ html{scroll-padding-top:56px}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 .to-top{background:rgba(255,255,255,.9);color:var(--ink);border-color:rgba(5,20,43,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .to-top:hover{background:var(--blue);color:var(--ink)}
+
+/* grazie: invito alla community */
+.ty-comm{margin-top:clamp(56px,7vw,88px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--ink-line)}
+.ty-comm .ty-h2{margin-top:10px}
+.ty-comm .soft{color:var(--on-ink-muted)}
+.comm-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.comm-points li{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:500;line-height:1;padding:9px 12px;border-radius:999px;background:rgba(58,166,255,.12);border:1px solid rgba(58,166,255,.35);color:#BFE1FF}
+.comm-form{margin-top:24px;max-width:560px}
+.comm-form .opt{font-weight:400;color:var(--muted)}
+.comm-form .form-note{font-size:13px;line-height:1.5;color:var(--muted)}
+.comm-form .form-note a{color:var(--blue-ink);font-weight:600}
+.comm-btn{width:100%}
+.comm-ok{margin-top:24px;max-width:560px;padding:24px;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--ink-line)}
+.comm-ok-t{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.025em;color:var(--blue)}
+.comm-ok p+p{margin-top:8px;color:var(--on-ink-muted)}
