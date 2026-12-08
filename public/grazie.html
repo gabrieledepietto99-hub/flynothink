@@ -43,13 +43,14 @@
 
     <section class="ty-comm" aria-labelledby="comm-title">
       <p class="eyebrow eyebrow-light">Community FNT · in apertura</p>
-      <h2 id="comm-title" class="ty-h2">Non restare solo in porta. <span class="soft">Entra nella community.</span></h2>
-      <p class="ty-p">Uno spazio solo per portieri, senza giudizio: racconti quello che vivi, ti confronti con chi fa il tuo stesso ruolo, chiedi e rispondi. Apriamo le porte un po' alla volta, su invito: lascia i tuoi dati e ti scrivo quando tocca a te.</p>
-      <ul class="comm-points">
-        <li>Confronto con altri portieri</li>
-        <li>Domande e risposte</li>
-        <li>Il tuo spazio personale</li>
+      <h2 id="comm-title" class="ty-h2">Il mondo che gira intorno al portiere. <span class="soft">In un unico spazio.</span></h2>
+      <p class="ty-p">Portieri, famiglie e allenatori dei portieri: uno spazio senza giudizio per raccontare, confrontarsi e capirsi meglio. Al centro c'è sempre il portiere; intorno, chi lo accompagna ogni giorno.</p>
+      <ul class="comm-who" aria-label="Per chi è la community">
+        <li><strong>Portieri</strong><span>per raccontarsi e confrontarsi con chi vive lo stesso ruolo</span></li>
+        <li><strong>Famiglie</strong><span>per capire meglio cosa vive un figlio o una figlia in porta</span></li>
+        <li><strong>Allenatori dei portieri</strong><span>per scambiare esperienze con altri preparatori</span></li>
       </ul>
+      <p class="ty-p comm-step"><strong>Si parte con un primo passo.</strong> Apriamo a un primo gruppo ristretto, su invito, e poi allarghiamo un po' alla volta. Lascia i tuoi dati: ti scrivo io quando tocca a te.</p>
       <form class="form comm-form" id="comm-form" novalidate>
         <div class="field">
           <label for="c-nome">Nome</label>
@@ -61,21 +62,31 @@
           <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-cemail">
           <p class="err" id="e-cemail" hidden></p>
         </div>
+        <fieldset class="field">
+          <legend>Chi sei?</legend>
+          <div class="radios radios-3">
+            <label class="radio"><input type="radio" name="ruolo" value="portiere" checked><span>Portiere</span></label>
+            <label class="radio"><input type="radio" name="ruolo" value="genitore"><span>Genitore</span></label>
+            <label class="radio"><input type="radio" name="ruolo" value="allenatore"><span>Allenatore dei portieri</span></label>
+          </div>
+        </fieldset>
         <div class="field">
           <label for="c-cerca">Cosa cerchi soprattutto? <span class="opt">(facoltativo)</span></label>
           <select id="c-cerca" name="cerca">
             <option value="">Scegli…</option>
-            <option value="confronto">Confrontarmi con altri portieri</option>
+            <option value="confronto">Confrontarmi con chi vive il mio stesso ruolo</option>
             <option value="raccontare">Raccontare la mia esperienza</option>
+            <option value="capire">Capire meglio il mondo del portiere</option>
             <option value="consigli">Consigli e strumenti</option>
             <option value="tutto">Un po' di tutto</option>
           </select>
         </div>
         <div class="check">
           <input type="checkbox" id="c-adulto" name="adulto" aria-describedby="e-cadulto">
-          <label for="c-adulto">Ho almeno 18 anni, oppure sono il genitore di chi entrerà.</label>
+          <label for="c-adulto">Ho almeno 18 anni.</label>
         </div>
         <p class="err" id="e-cadulto" hidden></p>
+        <p class="comm-minor">Sei un portiere con meno di 18 anni? Chiedi a un genitore di compilarlo scegliendo «Genitore».</p>
         <input class="hp" type="text" name="sito" id="c-sito" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-note">Usiamo nome ed email per invitarti nella community quando apre e per scriverti su FlyNoThink. Puoi cancellarti quando vuoi. Leggi l'<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a>.</p>
         <button class="btn btn-blue comm-btn" type="submit" data-comm-btn disabled><span data-comm-label>Voglio entrare nella community</span><span class="spin" data-comm-spin hidden aria-hidden="true"></span></button>
@@ -83,7 +94,7 @@
       </form>
       <div class="comm-ok" data-comm-ok tabindex="-1" hidden>
         <p class="comm-ok-t">Sei nella lista.</p>
-        <p>Quando apriamo le porte ti scrivo io, con l'invito per entrare. Intanto, prenota la tua Start Call.</p>
+        <p>Partiamo con un primo gruppo e allarghiamo un po' alla volta: quando tocca a te ti scrivo io, con l'invito per entrare. Intanto, se sei un portiere, prenota la tua Start Call.</p>
       </div>
     </section>
 

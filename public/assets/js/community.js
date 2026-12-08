@@ -20,7 +20,7 @@
     var errs = [], e, v;
     v = nome.value.trim(); e = !v ? 'Inserisci il nome.' : (v.length < 2 ? 'Il nome sembra troppo corto.' : ''); setErr('e-cnome', e, nome); if (e) errs.push(nome);
     v = email.value.trim(); e = !v ? 'Inserisci l\'email.' : (!EMAIL_RE.test(v) ? 'Controlla l\'email: deve essere nel formato nome@email.it' : ''); setErr('e-cemail', e, email); if (e) errs.push(email);
-    e = adulto.checked ? '' : 'Serve la conferma: almeno 18 anni, oppure il genitore.'; setErr('e-cadulto', e, adulto); if (e) errs.push(adulto);
+    e = adulto.checked ? '' : 'Per iscriverti devi avere almeno 18 anni. Se sei più giovane, chiedi a un genitore.'; setErr('e-cadulto', e, adulto); if (e) errs.push(adulto);
     return errs;
   }
   [nome, email].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
@@ -35,7 +35,8 @@
     var body = new URLSearchParams();
     body.append('fields[email]', email.value.trim());
     body.append('fields[name]', nome.value.trim());
-    if (f.interesse) body.append('fields[' + f.interesse + ']', 'community' + (cerca.value ? ' · ' + cerca.value : ''));
+    var r = form.querySelector('input[name=ruolo]:checked'), ruolo = r ? r.value : 'portiere';
+    if (f.interesse) body.append('fields[' + f.interesse + ']', 'community · ' + ruolo + (cerca.value ? ' · ' + cerca.value : ''));
     body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
     var ctl = 'AbortController' in w ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, C.requestTimeoutMs || 12000) : null;
     return fetch('https://assets.mailerlite.com/jsonp/' + ml.accountId + '/forms/' + ml.formId + '/subscribe',
