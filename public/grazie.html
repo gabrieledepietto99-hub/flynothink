@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlyNoThink — Grazie, conferma la tua email</title>
+<title>FlyNoThink — Grazie, prenota la tua Start Call</title>
 <!-- Pagina di conferma: non va mai indicizzata, nemmeno dopo la pubblicazione. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#05142B">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fnt4.css">
 </head>
 <body class="ty-page">
@@ -24,20 +23,79 @@
     <a class="brand ty-brand" href="index.html" aria-label="FlyNoThink, torna alla pagina principale">
       <svg class="brand-logo" viewBox="70 97 773 123" aria-hidden="true"><use href="#lg-h"/></svg>
     </a>
-    <p class="eyebrow eyebrow-light">Iscrizione ricevuta</p>
-    <h1 class="h-xl">Grazie. <span class="soft">Ora manca solo un passaggio.</span></h1>
+    <p class="eyebrow eyebrow-light">Richiesta ricevuta</p>
+    <h1 class="h-xl">Grazie. <span class="soft">Ora scegli quando sentirci.</span></h1>
 
     <div class="ty-box">
-      <p class="ty-box-t">Conferma la tua email.</p>
-      <p>Ti abbiamo appena scritto: apri l'email e clicca sul link di conferma. Se non la trovi, controlla anche nello spam o nelle promozioni. Senza conferma non possiamo scriverti.</p>
+      <p class="ty-box-t">Prenota la tua Start Call.</p>
+      <p>30 minuti, online. Scegli tu giorno e ora dal calendario: ricevi subito la conferma con il link della videochiamata.</p>
+      <a class="btn ty-book" href="https://calendly.com/flynothink/30min" target="_blank" rel="noopener">Scegli giorno e ora</a>
+      <p class="ty-small">Si apre Calendly, il servizio che uso per gli appuntamenti. Se hai meno di 18 anni, prenota insieme a un genitore: alla chiamata partecipa anche lui o lei.</p>
     </div>
 
     <h2 class="ty-h2">Cosa succede adesso</h2>
     <ol class="ty-steps">
-      <li><p class="ty-st">Confermi l'email.</p><p>Basta un clic sul link che hai appena ricevuto.</p></li>
-      <li><p class="ty-st">Ti scrivo io.</p><p>Ti arriverà un'email in cui potrai raccontarmi qualcosa di te: in che categoria giochi, cosa stai vivendo in porta, cosa ti piacerebbe trovare in FNT.</p></li>
-      <li><p class="ty-st">Ti contatto per fissare la Start Call.</p><p>Ti contatto per fissare insieme la Start Call: 30 minuti, online.</p></li>
+      <li><p class="ty-st">Prenoti la Start Call.</p><p>Dal pulsante qui sopra, quando vuoi. Se nessun orario ti va bene, rispondi alla mia email e ne troviamo uno.</p></li>
+      <li><p class="ty-st">Confermi la tua email.</p><p>Ti abbiamo appena scritto: clicca sul link di conferma. Se non la trovi, controlla nello spam o nelle promozioni.</p></li>
+      <li><p class="ty-st">Ci sentiamo.</p><p>30 minuti online: mi racconti dove sei e cosa cerchi. Dopo ricevi un breve resoconto scritto.</p></li>
     </ol>
+
+    <section class="ty-comm" aria-labelledby="comm-title">
+      <p class="eyebrow eyebrow-light">Community FNT · in apertura</p>
+      <h2 id="comm-title" class="ty-h2">Il mondo che gira intorno al portiere. <span class="soft">In un unico spazio.</span></h2>
+      <p class="ty-p">Portieri, famiglie e allenatori dei portieri: uno spazio senza giudizio per raccontare, confrontarsi e capirsi meglio. Al centro c'è sempre il portiere; intorno, chi lo accompagna ogni giorno.</p>
+      <ul class="comm-who" aria-label="Per chi è la community">
+        <li><strong>Portieri</strong><span>per raccontarsi e confrontarsi con chi vive lo stesso ruolo</span></li>
+        <li><strong>Famiglie</strong><span>per capire meglio cosa vive un figlio o una figlia in porta</span></li>
+        <li><strong>Allenatori dei portieri</strong><span>per scambiare esperienze con altri preparatori</span></li>
+      </ul>
+      <p class="ty-p comm-step"><strong>Si parte con un primo passo.</strong> Apriamo a un primo gruppo ristretto, su invito, e poi allarghiamo un po' alla volta. Lascia i tuoi dati: ti scrivo io quando tocca a te.</p>
+      <form class="form comm-form" id="comm-form" novalidate>
+        <div class="field">
+          <label for="c-nome">Nome</label>
+          <input id="c-nome" name="nome" type="text" autocomplete="given-name" required aria-describedby="e-cnome">
+          <p class="err" id="e-cnome" hidden></p>
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-cemail">
+          <p class="err" id="e-cemail" hidden></p>
+        </div>
+        <fieldset class="field">
+          <legend>Chi sei?</legend>
+          <div class="radios radios-3">
+            <label class="radio"><input type="radio" name="ruolo" value="portiere" checked><span>Portiere</span></label>
+            <label class="radio"><input type="radio" name="ruolo" value="genitore"><span>Genitore</span></label>
+            <label class="radio"><input type="radio" name="ruolo" value="allenatore"><span>Allenatore dei portieri</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="c-cerca">Cosa cerchi soprattutto? <span class="opt">(facoltativo)</span></label>
+          <select id="c-cerca" name="cerca">
+            <option value="">Scegli…</option>
+            <option value="confronto">Confrontarmi con chi vive il mio stesso ruolo</option>
+            <option value="raccontare">Raccontare la mia esperienza</option>
+            <option value="capire">Capire meglio il mondo del portiere</option>
+            <option value="consigli">Consigli e strumenti</option>
+            <option value="tutto">Un po' di tutto</option>
+          </select>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="c-adulto" name="adulto" aria-describedby="e-cadulto">
+          <label for="c-adulto">Ho almeno 18 anni.</label>
+        </div>
+        <p class="err" id="e-cadulto" hidden></p>
+        <p class="comm-minor">Sei un portiere con meno di 18 anni? Chiedi a un genitore di compilarlo scegliendo «Genitore».</p>
+        <input class="hp" type="text" name="sito" id="c-sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-note">Usiamo nome ed email per invitarti nella community quando apre e per scriverti su FlyNoThink. Puoi cancellarti quando vuoi. Leggi l'<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <button class="btn btn-blue comm-btn" type="submit" data-comm-btn disabled><span data-comm-label>Voglio entrare nella community</span><span class="spin" data-comm-spin hidden aria-hidden="true"></span></button>
+        <p class="form-msg" data-comm-msg tabindex="-1" hidden></p>
+      </form>
+      <div class="comm-ok" data-comm-ok tabindex="-1" hidden>
+        <p class="comm-ok-t">Sei nella lista.</p>
+        <p>Partiamo con un primo gruppo e allarghiamo un po' alla volta: quando tocca a te ti scrivo io, con l'invito per entrare. Intanto, se sei un portiere, prenota la tua Start Call.</p>
+      </div>
+    </section>
 
     <h2 class="ty-h2">Vuoi raccontarci qualcosa in più?</h2>
     <p class="ty-p">Non serve aspettare. Rispondi all'email che riceverai, oppure scrivi subito a <a href="mailto:flynothink@gmail.com">flynothink@gmail.com</a>: leggo tutto personalmente.</p>
@@ -57,5 +115,7 @@
     <a class="btn btn-blue ty-back" href="index.html">Torna alla pagina di FNT</a>
   </div>
 </main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/community.js"></script>
 </body>
 </html>

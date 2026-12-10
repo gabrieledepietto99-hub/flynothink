@@ -63,7 +63,7 @@
   var parentsOn = C.parentsEnabled === true;
   var closedBox = $('[data-parents-closed]'), openBox = $('[data-parents-open]'), common = $('[data-form-common]');
   var nome = $('#f-nome'), email = $('#f-email'), adulto = $('#f-adulto');
-  var gNome = $('#g-nome'), gEmail = $('#g-email'), gEta = $('#g-eta'), gResp = $('#g-resp');
+  var gFiglio = $('#g-figlio'), gNome = $('#g-nome'), gEmail = $('#g-email'), gEta = $('#g-eta'), gResp = $('#g-resp');
   var promo = $('#f-promo'), trap = $('#f-sito');
   var btn = $('[data-submit]'), btnLabel = $('[data-submit-label]'), spin = $('[data-spinner]'), msg = $('[data-form-msg]');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -106,10 +106,11 @@
       e = checkMail(email.value); setErr('e-email', e, email); if (e) errs.push(email);
       e = adulto.checked ? '' : 'Per iscriverti da solo devi avere almeno 18 anni. Se sei più giovane, chiedi a un genitore.'; setErr('e-adulto', e, adulto); if (e) errs.push(adulto);
     } else {
+      e = gFiglio.value.trim() ? (gFiglio.value.trim().length < 2 ? 'Il nome sembra troppo corto.' : '') : 'Inserisci il nome di tuo figlio o tua figlia.'; setErr('e-gfiglio', e, gFiglio); if (e) errs.push(gFiglio);
+      e = gEta.value ? '' : 'Seleziona l\'età.'; setErr('e-geta', e, gEta); if (e) errs.push(gEta);
       e = checkName(gNome.value); setErr('e-gnome', e, gNome); if (e) errs.push(gNome);
       e = checkMail(gEmail.value); setErr('e-gemail', e, gEmail); if (e) errs.push(gEmail);
-      e = gEta.value ? '' : 'Seleziona l\'età di tuo figlio o tua figlia.'; setErr('e-geta', e, gEta); if (e) errs.push(gEta);
-      e = gResp.checked ? '' : 'Serve la conferma della responsabilità genitoriale.'; setErr('e-gresp', e, gResp); if (e) errs.push(gResp);
+      e = gResp.checked ? '' : 'Serve la conferma del genitore e il consenso.'; setErr('e-gresp', e, gResp); if (e) errs.push(gResp);
     }
     return errs;
   }
@@ -124,6 +125,7 @@
     body.append('fields[name]', (parent ? gNome : nome).value.trim());
     if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', parent ? gEta.value : '18+');
     if (f.compilatoDa) body.append('fields[' + f.compilatoDa + ']', parent ? 'genitore' : 'portiere');
+    if (parent && f.nomeFiglio) body.append('fields[' + f.nomeFiglio + ']', gFiglio.value.trim());
     if (f.promo) body.append('fields[' + f.promo + ']', promo.checked ? 'si' : 'no');
     body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
     var ctl = 'AbortController' in w ? new AbortController() : null;
@@ -136,7 +138,7 @@
       }); });
   }
 
-  [nome, email, gNome, gEmail].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
+  [nome, email, gFiglio, gNome, gEmail].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
   [adulto, gEta, gResp].forEach(function (i) { i.addEventListener('change', function () { if (touched) validate(); }); });
 
   form.addEventListener('submit', function (ev) {
@@ -152,7 +154,11 @@
       return;
     }
     setBusy(true);
-    send().then(function () { w.location.assign(C.successUrl || 'grazie.html'); })
+    send().then(function () {
+        /* solo per precompilare la richiesta della community nella pagina di ringraziamento; resta nella scheda e si cancella alla chiusura */
+        try { var par = mode === 'genitore'; sessionStorage.setItem('fnt_lead', JSON.stringify({ nome: (par ? gNome : nome).value.trim(), email: (par ? gEmail : email).value.trim() })); } catch (e) {}
+        w.location.assign(C.successUrl || 'grazie.html');
+      })
       .catch(function () { setBusy(false); show('Non siamo riusciti a completare l\'iscrizione. Riprova tra poco oppure scrivici a flynothink@gmail.com.', true); });
   });
 
