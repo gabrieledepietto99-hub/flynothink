@@ -1082,3 +1082,48 @@ body{font-size:17px;line-height:1.65}
 @keyframes tccBob{50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.ty-comm-cta svg{animation:none}}
 .ty-comm{scroll-margin-top:24px}
+
+/* ============ 10/12 sera · ritocchi: hero, Perché FNT, visione, modulo ============ */
+/* hero: sottotitolo +3px */
+.hero-lead{font-size:20px}
+@media (min-width:960px){.hero-lead{font-size:clamp(21px,1.5vw + 3px,24px);max-width:46ch}}
+
+/* Perché FNT: ritmo verticale più regolare */
+#progetto .need-body .manca{margin-top:0}
+#progetto .nonsempre{margin-top:18px;display:grid;gap:4px}
+#progetto .nonsempre li{padding:10px 0 10px 26px}
+#progetto .nonsempre li::before{top:calc(10px + .62em)}
+#progetto .soli{margin-top:clamp(36px,4.5vw,52px);display:flex;flex-direction:column;gap:2px}
+#progetto .soli strong{margin-bottom:6px}
+#progetto .need-quote{margin-top:clamp(32px,4vw,48px)}
+#progetto .need-cta{margin-top:clamp(28px,3.5vw,40px)}
+@media (min-width:960px){
+  #progetto .need-head{top:140px}
+  #progetto .need-body{padding-top:44px}
+}
+@media (max-width:959px){
+  #progetto .need-head{margin-bottom:clamp(28px,6vw,40px)}
+  #progetto .nonsempre li{font-size:19px}
+}
+
+/* Visione: tre righe una sotto l'altra */
+.pil-title span{display:block}
+.pil-title .soft-light{margin-top:6px}
+.pil-lines{margin-top:clamp(20px,2.5vw,28px);max-width:62ch;display:grid;gap:12px}
+.pil-lines p{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--on-ink-muted)}
+.pil-lines{margin-left:auto;margin-right:auto}
+
+/* modulo: colonna sinistra con i tre passaggi, modulo più arioso */
+@media (min-width:960px){.join{align-items:center}}
+.join-flow{list-style:none;margin:clamp(32px,4vw,44px) 0 0;padding:0;display:grid;gap:22px;max-width:440px}
+.join-flow li{display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:start}
+.jf-n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Geist",system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--blue-soft);border:1px solid rgba(58,166,255,.45);background:rgba(58,166,255,.08)}
+.join-flow p{margin:0;color:var(--on-ink-muted);font-size:15px;line-height:1.5}
+.join-flow .jf-t{color:var(--on-ink);font-weight:600;font-size:17px;margin-bottom:2px}
+#lead-form{gap:22px}
+#lead-form .form-common{display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:20px;margin-top:2px}
+#lead-form .check-soft label{font-size:13px;line-height:1.5;color:var(--muted)}
+#lead-form .check-soft input{width:20px;height:20px}
+#lead-form .privacy{margin:0}
+#lead-form .minor-hint{font-size:13px;margin:0}
+@media (max-width:767px){.ai-tag{top:auto;bottom:auto;top:calc(58svh - 248px);right:12px;font-size:10.5px;background:rgba(5,20,43,.62)}}
