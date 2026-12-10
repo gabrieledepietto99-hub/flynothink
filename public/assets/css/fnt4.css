@@ -1126,3 +1126,4 @@ body{font-size:17px;line-height:1.65}
 #lead-form .check-soft input{width:20px;height:20px}
 #lead-form .privacy{margin:0}
 #lead-form .minor-hint{font-size:13px;margin:0}
+@media (max-width:767px){.ai-tag{top:auto;bottom:auto;top:calc(58svh - 248px);right:12px;font-size:10.5px;background:rgba(5,20,43,.62)}}
