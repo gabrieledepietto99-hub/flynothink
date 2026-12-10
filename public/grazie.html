@@ -80,14 +80,22 @@
             <option value="tutto">Un po' di tutto</option>
           </select>
         </div>
-        <div class="check">
-          <input type="checkbox" id="c-adulto" name="adulto" aria-describedby="e-cadulto">
-          <label for="c-adulto">Ho almeno 18 anni.</label>
+        <div class="field">
+          <label for="c-eta">La tua fascia d'età</label>
+          <select id="c-eta" name="eta" required aria-describedby="e-ceta">
+            <option value="">Scegli…</option>
+            <option value="meno-18">Meno di 18 anni</option>
+            <option value="18-24">18–24 anni</option>
+            <option value="25-34">25–34 anni</option>
+            <option value="35-44">35–44 anni</option>
+            <option value="45-54">45–54 anni</option>
+            <option value="55+">55 anni e oltre</option>
+          </select>
+          <p class="err" id="e-ceta" hidden></p>
         </div>
-        <p class="err" id="e-cadulto" hidden></p>
         <p class="comm-minor">Sei un portiere con meno di 18 anni? Chiedi a un genitore di compilarlo scegliendo «Genitore».</p>
         <input class="hp" type="text" name="sito" id="c-sito" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="form-note">Usiamo nome ed email per invitarti nella community quando apre e per scriverti su FlyNoThink. Puoi cancellarti quando vuoi. Leggi l'<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a> e la <a href="servizi-marketing.html#community">nota sulla community</a>.</p>
+        <p class="form-note">Usiamo nome, email ed età per invitarti nella community quando apre e per scriverti su FlyNoThink. Puoi cancellarti quando vuoi. Leggi l'<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a> e la <a href="servizi-marketing.html#community">nota sulla community</a>.</p>
         <button class="btn btn-blue comm-btn" type="submit" data-comm-btn disabled><span data-comm-label>Voglio entrare nella community</span><span class="spin" data-comm-spin hidden aria-hidden="true"></span></button>
         <p class="form-msg" data-comm-msg tabindex="-1" hidden></p>
       </form>

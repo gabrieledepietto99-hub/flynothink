@@ -15,6 +15,9 @@
     });
   });
   function close() { dlg.close(); }
+  /* link diretto (es. dall'email): flynothink.it/#community apre la finestra */
+  function fromHash() { if (location.hash === '#community' && !dlg.open) { dlg.showModal(); d.documentElement.classList.add('has-dialog'); } }
+  fromHash(); window.addEventListener('hashchange', fromHash);
   dlg.addEventListener('close', function () { d.documentElement.classList.remove('has-dialog'); if (last) last.focus(); });
   dlg.querySelector('[data-close-comm]').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });   /* clic fuori dal riquadro */
