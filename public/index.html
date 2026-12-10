@@ -396,9 +396,51 @@
         <div class="minor" data-parents-closed>
           <p class="minor-title">Start Call per i portieri minorenni: apriamo a breve.</p>
           <p>Per i portieri sotto i 18 anni la Start Call si fa insieme a un genitore. Stiamo aggiornando l'informativa privacy per farlo in sicurezza, con il consenso dei genitori.</p>
-          <p class="minor-k">Intanto, se sei un genitore:</p>
-          <button type="button" class="btn btn-blue minor-btn" data-open-comm data-ruolo="genitore">Lascia i dati per la community</button>
-          <p class="minor-small">Ti scriviamo noi quando le richieste per i minorenni si aprono. Sei un portiere con meno di 18 anni? Chiedi a un genitore di farlo per te. Per qualsiasi domanda: <a href="mailto:flynothink@gmail.com?subject=Genitore%20di%20un%20portiere%20%C2%B7%20FNT">flynothink@gmail.com</a></p>
+          <p class="minor-k">Intanto, se sei un genitore, lascia i tuoi dati: entri nella lista della community e ti scriviamo noi quando le richieste per i minorenni si aprono.</p>
+          <div class="minor-form" data-comm data-ruolo="genitore">
+            <div class="field">
+              <label for="p-nome">Il tuo nome</label>
+              <input id="p-nome" name="nome" type="text" autocomplete="given-name" aria-describedby="e-pnome">
+              <p class="err" id="e-pnome" hidden></p>
+            </div>
+            <div class="field">
+              <label for="p-email">La tua email</label>
+              <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-pemail">
+              <p class="err" id="e-pemail" hidden></p>
+            </div>
+            <div class="field">
+              <label for="p-eta">La tua fascia d'età</label>
+              <select id="p-eta" name="eta" aria-describedby="e-peta">
+                <option value="">Scegli…</option>
+                <option value="meno-18">Meno di 18 anni</option>
+                <option value="18-24">18–24 anni</option>
+                <option value="25-34">25–34 anni</option>
+                <option value="35-44">35–44 anni</option>
+                <option value="45-54">45–54 anni</option>
+                <option value="55+">55 anni e oltre</option>
+              </select>
+              <p class="err" id="e-peta" hidden></p>
+            </div>
+            <div class="field">
+              <label for="p-cerca">Cosa cerchi soprattutto? <span class="opt">(facoltativo)</span></label>
+              <select id="p-cerca" name="cerca">
+                <option value="">Scegli…</option>
+                <option value="capire">Capire meglio il mondo del portiere</option>
+                <option value="sostenere">Sostenere mio figlio o mia figlia nel ruolo</option>
+                <option value="confronto">Confrontarmi con altri genitori</option>
+                <option value="tutto">Un po' di tutto</option>
+              </select>
+            </div>
+            <input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-note">Usiamo nome, email ed età per scriverti quando si aprono le richieste per i minorenni e per invitarti nella community. Non chiediamo dati di tuo figlio o tua figlia. Leggi l'<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a> e la <a href="servizi-marketing.html#community">nota sulla community</a>.</p>
+            <button class="btn btn-blue minor-btn" type="button" data-comm-btn disabled><span data-comm-label>Lascia i miei dati</span><span class="spin" data-comm-spin hidden aria-hidden="true"></span></button>
+            <p class="form-msg" data-comm-msg tabindex="-1" hidden></p>
+          </div>
+          <div class="comm-ok minor-ok" data-comm-ok tabindex="-1" hidden>
+            <p class="comm-ok-t">Grazie, sei nella lista.</p>
+            <p>Ti scriviamo noi quando si aprono le richieste per i portieri minorenni, e con l'invito per entrare nella community.</p>
+          </div>
+          <p class="minor-small">Sei un portiere con meno di 18 anni? Chiedi a un genitore di compilarlo per te. Per qualsiasi domanda: <a href="mailto:flynothink@gmail.com?subject=Genitore%20di%20un%20portiere%20%C2%B7%20FNT">flynothink@gmail.com</a></p>
         </div>
         <div data-parents-open hidden>
           <p class="parent-intro">Sotto i 18 anni l'iscrizione la fa un genitore. Compilatela insieme: le email arriveranno solo al genitore.</p>
@@ -501,7 +543,7 @@
     <p class="eyebrow">Community FNT · in costruzione</p>
     <h2 id="comm-title" class="cd-t">Il mondo che gira intorno al portiere, in un unico spazio.</h2>
     <p class="cd-p">Portieri, famiglie e allenatori dei portieri. Si parte con un primo passo: apriamo a un primo gruppo ristretto, su invito, e allarghiamo un po' alla volta. Lascia i tuoi dati: ti scrivo io quando tocca a te.</p>
-      <form class="form comm-form" id="comm-form" novalidate>
+      <form class="form comm-form" id="comm-form" data-comm novalidate>
         <div class="field">
           <label for="c-nome">Nome</label>
           <input id="c-nome" name="nome" type="text" autocomplete="given-name" required aria-describedby="e-cnome">
