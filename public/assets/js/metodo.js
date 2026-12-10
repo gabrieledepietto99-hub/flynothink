@@ -1,84 +1,96 @@
-/* FNT · il metodo in quattro tempi
-   Schede in orizzontale che avanzano da sole ogni 6 s quando la sezione è sullo schermo.
-   Se il visitatore sfoglia con il dito o usa le frecce, lo scorrimento si ferma e riparte
-   da solo dopo 10 s senza gesti. Lo scorrimento verticale della pagina non lo ferma.
-   Con «riduci movimento» non parte. */
-(function () {
-  var box = document.querySelector('[data-method]'); if (!box) return;
-  box.classList.add('is-ready');
-  var track = box.querySelector('[data-mt-track]'), cards = [].slice.call(track.children);
+/* FNT · il metodo in quattro tempi, ad anello
+   Le schede girano in cerchio: quella attiva al centro, le vicine ruotate ai lati, dopo la quarta torna la prima.
+   Si sfoglia con il dito (trascinando in orizzontale), con le frecce, con i tasti ← → o toccando una scheda laterale.
+   Avanza da sola ogni 6 s quando la sezione è sullo schermo; dopo un gesto si ferma e riparte dopo 10 s.
+   Con «riduci movimento» non avanza da sola e non anima. */
+(function (w, d) {
+  var box = d.querySelector('[data-method]'); if (!box) return;
+  var track = box.querySelector('[data-mt-track]'), cards = [].slice.call(track.children), n = cards.length;
   var bars = [].slice.call(box.querySelectorAll('.mt-bar span')), now = box.querySelector('[data-mt-now]');
   var prev = box.querySelector('[data-mt-prev]'), next = box.querySelector('[data-mt-next]');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DELAY = 6000, RESUME = 10000;
-  var cur = -1, auto = null, resume = null, visible = false, userAt = 0, programmatic = false, progTimer = null;
+  var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DELAY = 6000, RESUME = 10000, cur = 0, auto = null, resume = null, visible = false, userAt = 0, drag = null;
 
-  function leftOf(i) { return cards[i].offsetLeft - cards[0].offsetLeft; }
+  box.classList.add('is-ready', 'is-ring');
+  prev.disabled = false; next.disabled = false;
 
-  function set(i) {
-    if (i === cur) return;
-    cur = i;
-    cards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); });
-    bars.forEach(function (b, k) { b.classList.toggle('is-on', k < i); b.classList.toggle('is-cur', k === i); b.classList.remove('is-run'); });
-    if (auto && bars[i]) { void bars[i].offsetWidth; bars[i].classList.add('is-run'); }
-    now.textContent = '0' + (i + 1);
-    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  function fit() {                                   /* l'anello è alto quanto la scheda più alta */
+    var h = 0; cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); });
+    track.style.height = h + 'px';
+  }
+  function layout(dx) {
+    var cw = cards[0].offsetWidth, step = Math.min(cw * 0.62, 300);
+    cards.forEach(function (c, k) {
+      var o = ((k - cur) % n + n) % n; if (o > n / 2) o -= n;        /* -2 … 1 : posizione sull'anello */
+      var x = o * step + (dx || 0), a = Math.abs(o);
+      c.style.transform = 'translate(-50%,0) translateX(' + x + 'px) translateZ(' + (-a * 160) + 'px) rotateY(' + (-o * 32) + 'deg)';
+      c.style.zIndex = String(10 - a);
+      c.style.opacity = a === 0 ? '1' : (a === 1 ? '.55' : '0');
+      c.style.pointerEvents = a > 1 ? 'none' : 'auto';
+      c.classList.toggle('is-active', o === 0);
+      c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+    });
+  }
+  function set(i, restartBar) {
+    cur = ((i % n) + n) % n;
+    layout();
+    bars.forEach(function (b, k) { b.classList.toggle('is-on', k < cur); b.classList.toggle('is-cur', k === cur); b.classList.remove('is-run'); });
+    if (auto && restartBar !== false) { void bars[cur].offsetWidth; bars[cur].classList.add('is-run'); }
+    now.textContent = '0' + (cur + 1);
   }
 
-  function go(i, smooth) {
-    i = (i + cards.length) % cards.length;
-    programmatic = true; clearTimeout(progTimer);
-    progTimer = setTimeout(function () { programmatic = false; }, 900);
-    track.scrollTo({ left: leftOf(i), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-    set(i);
-  }
-
-  /* automatico */
   function startAuto() {
     if (reduce || auto || !visible || Date.now() - userAt < RESUME) return;
     box.classList.add('is-playing');
-    var i = cur; cur = -1; set(i);              /* riparte la barra della scheda attuale */
-    auto = setInterval(function () { go(cur + 1, true); }, DELAY);
+    auto = setInterval(function () { set(cur + 1); }, DELAY);
+    set(cur);
   }
-  function stopAuto() {
-    clearInterval(auto); auto = null; box.classList.remove('is-playing');
-    bars.forEach(function (b) { b.classList.remove('is-run'); });
-  }
-  function userAction() {
-    userAt = Date.now(); stopAuto();
-    clearTimeout(resume); resume = setTimeout(startAuto, RESUME);
-  }
+  function stopAuto() { clearInterval(auto); auto = null; box.classList.remove('is-playing'); bars.forEach(function (b) { b.classList.remove('is-run'); }); }
+  function user() { userAt = Date.now(); stopAuto(); clearTimeout(resume); resume = setTimeout(startAuto, RESUME); }
 
-  /* gesti del visitatore */
-  prev.addEventListener('click', function () { userAction(); go(cur - 1, true); });
-  next.addEventListener('click', function () { userAction(); go(cur + 1, true); });
+  prev.addEventListener('click', function () { user(); set(cur - 1); });
+  next.addEventListener('click', function () { user(); set(cur + 1); });
   track.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); userAction(); go(cur + 1, true); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); userAction(); go(cur - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); user(); set(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); user(); set(cur - 1); }
   });
-  /* solo uno scorrimento orizzontale fatto dal visitatore conta come gesto */
-  var settle;
-  track.addEventListener('scroll', function () {
-    if (!programmatic) userAction();
-    clearTimeout(settle);
-    settle = setTimeout(function () {
-      if (programmatic) return;
-      var x = track.scrollLeft, best = 0, d = Infinity;
-      cards.forEach(function (c, k) { var dd = Math.abs(leftOf(k) - x); if (dd < d) { d = dd; best = k; } });
-      if (x + track.clientWidth >= track.scrollWidth - 4) best = cards.length - 1;
-      set(best);
-    }, 90);
-  }, { passive: true });
-  track.addEventListener('focusin', function () { stopAuto(); });
-  track.addEventListener('focusout', function () { startAuto(); });
+  cards.forEach(function (c, k) {                    /* tocco su una scheda laterale: diventa quella attiva */
+    c.addEventListener('click', function () { if (k !== cur && !box.classList.contains('was-drag')) { user(); set(k); } });
+  });
 
-  /* visibilità: i disegni partono la prima volta, l'automatico solo mentre la sezione è sullo schermo */
-  if ('IntersectionObserver' in window) {
+  /* trascinamento orizzontale (lo scorrimento verticale della pagina resta libero) */
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, dx: 0, on: false, id: e.pointerId };
+  });
+  track.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.on = true; user(); box.classList.add('is-dragging');
+      try { track.setPointerCapture(e.pointerId); } catch (er) {}
+    }
+    drag.dx = dx; layout(dx * 0.6);
+  });
+  function end() {
+    if (!drag) return;
+    var dx = drag.dx, was = drag.on; drag = null; box.classList.remove('is-dragging');
+    if (was) {
+      box.classList.add('was-drag'); setTimeout(function () { box.classList.remove('was-drag'); }, 50);
+      if (dx < -40) set(cur + 1); else if (dx > 40) set(cur - 1); else layout();
+    }
+  }
+  track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+
+  if ('IntersectionObserver' in w) {
     new IntersectionObserver(function (en) {
       visible = en[0].isIntersecting;
       if (visible) { box.classList.add('is-seen'); startAuto(); } else stopAuto();
     }, { rootMargin: '-25% 0px -25% 0px' }).observe(box);
   } else box.classList.add('is-seen');
 
-  set(0);
-})();
+  w.addEventListener('resize', function () { fit(); layout(); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { fit(); layout(); });
+  fit(); set(0, false);
+})(window, document);
