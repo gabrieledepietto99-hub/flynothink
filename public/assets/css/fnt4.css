@@ -731,3 +731,63 @@ html{scroll-padding-top:56px}
 @media (min-width:480px){.radios-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .comm-minor{font-size:13px;line-height:1.5;color:var(--muted);margin-top:-8px}
 .comm-form legend{margin-bottom:8px}
+
+/* ===================== PROVA 2 ===================== */
+/* hero con la foto vera (tuffo) */
+.hero-photo-real img{object-position:50% 30%}
+@media (min-width:768px){.hero-photo-real img{object-position:62% 28%}}
+
+/* 02 · perché FNT: sfondo con la rete della porta, tre stili di testo */
+.why{position:relative;background:linear-gradient(180deg,#F4F6FB 0%,#E7EEF9 100%);overflow:hidden}
+.why::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:repeating-linear-gradient(45deg,rgba(10,103,194,.07) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,rgba(10,103,194,.07) 0 1px,transparent 1px 22px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%,#000 100%)}
+.why .wrap{position:relative}
+.why-t{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,4.6vw,60px);line-height:1.06;letter-spacing:-.035em;color:var(--text);margin-top:14px;max-width:20ch}
+.why-body{margin-top:clamp(24px,3vw,36px);max-width:58ch}
+.why-body p{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--muted)}
+.why-body p+p{margin-top:14px}
+.why-close{margin-top:clamp(36px,5vw,64px);color:var(--blue-ink)}
+
+/* 03 · per chi è: pulsanti verso la community */
+.aud-btn{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
+.aud-sub{display:block;margin-top:12px;background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.aud-sub:hover{color:var(--text)}
+
+/* 04 · tre bisogni, tre risposte */
+.answers{list-style:none;margin:0 0 clamp(40px,6vw,72px);padding:0;display:grid;gap:12px}
+@media (min-width:900px){.answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.answer{background:#fff;border-radius:var(--radius);padding:24px 24px 28px;border-top:3px solid var(--blue)}
+.answer-need{font-size:14px;font-weight:500;color:var(--muted)}
+.answer-need::before{content:"Il bisogno · ";color:var(--blue-ink);font-weight:600}
+.answer h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;line-height:1.1;margin-top:10px}
+.answer p:not(.answer-need){color:var(--muted);margin-top:10px}
+.sub-h{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin:0 0 20px}
+@media (min-width:900px){.sub-h{text-align:center}}
+#dopo .sec-cta{margin-top:28px}
+@media (min-width:900px){#dopo .sec-cta{display:flex;width:fit-content;margin-left:auto;margin-right:auto}}
+.soft-light{color:var(--on-ink-muted)}
+
+/* 06 · pilastri: community */
+.pillar-cta{margin-top:18px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.pillar-cta:hover{color:#fff}
+.pil-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,5vw,56px)}
+.pil-ctas .btn{flex:1 1 100%}
+@media (min-width:600px){.pil-ctas .btn{flex:0 0 auto}}
+@media (min-width:900px){.pil-ctas{justify-content:center}}
+.story-cta{margin-top:28px;width:100%}
+@media (min-width:600px){.story-cta{width:auto}}
+
+/* finestra community */
+.comm-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100svh - 24px);padding:0;border:0;border-radius:var(--radius);background:var(--paper);color:var(--text);box-shadow:0 24px 80px rgba(5,20,43,.45)}
+.comm-dialog::backdrop{background:rgba(5,20,43,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cd-in{position:relative;padding:28px 22px 24px}
+@media (min-width:600px){.cd-in{padding:36px 36px 32px}}
+.cd-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.cd-close:hover{background:var(--mist)}
+.cd-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cd-t{font-size:clamp(24px,3vw,30px);letter-spacing:-.03em;line-height:1.12;margin-top:10px;padding-right:36px}
+.cd-p{color:var(--muted);margin-top:12px}
+.comm-dialog .comm-form{margin-top:20px;padding:0;background:none;max-width:none}
+.comm-dialog .comm-ok{background:var(--ink);color:var(--on-ink)}
+html.has-dialog{overflow:hidden}
