@@ -5,7 +5,7 @@
   var form = d.getElementById('comm-form'); if (!form) return;
   var C = w.FNT_CONFIG || {}, ml = C.mailerlite || {}, f = ml.fields || {};
   var nome = d.getElementById('c-nome'), email = d.getElementById('c-email'), cerca = d.getElementById('c-cerca');
-  var adulto = d.getElementById('c-adulto'), trap = d.getElementById('c-sito');
+  var eta = d.getElementById('c-eta'), trap = d.getElementById('c-sito');
   var btn = form.querySelector('[data-comm-btn]'), label = form.querySelector('[data-comm-label]'), spin = form.querySelector('[data-comm-spin]');
   var msg = form.querySelector('[data-comm-msg]'), ok = d.querySelector('[data-comm-ok]');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, LABEL = label.textContent, busy = false, touched = false;
@@ -20,11 +20,11 @@
     var errs = [], e, v;
     v = nome.value.trim(); e = !v ? 'Inserisci il nome.' : (v.length < 2 ? 'Il nome sembra troppo corto.' : ''); setErr('e-cnome', e, nome); if (e) errs.push(nome);
     v = email.value.trim(); e = !v ? 'Inserisci l\'email.' : (!EMAIL_RE.test(v) ? 'Controlla l\'email: deve essere nel formato nome@email.it' : ''); setErr('e-cemail', e, email); if (e) errs.push(email);
-    e = adulto.checked ? '' : 'Per iscriverti devi avere almeno 18 anni. Se sei più giovane, chiedi a un genitore.'; setErr('e-cadulto', e, adulto); if (e) errs.push(adulto);
+    v = eta.value; e = !v ? 'Scegli la tua fascia d\'età.' : (v === 'meno-18' ? 'Per iscriverti devi avere almeno 18 anni: chiedi a un genitore di compilarlo scegliendo «Genitore».' : ''); setErr('e-ceta', e, eta); if (e) errs.push(eta);
     return errs;
   }
   [nome, email].forEach(function (i) { i.addEventListener('input', function () { if (touched) validate(); }); });
-  adulto.addEventListener('change', function () { if (touched) validate(); });
+  eta.addEventListener('change', function () { if (touched) validate(); });
 
   function busyOn(b) { busy = b; btn.disabled = b; btn.setAttribute('aria-busy', b ? 'true' : 'false'); spin.hidden = !b; label.textContent = b ? 'Invio in corso…' : LABEL; }
   function show(t) { msg.textContent = t; msg.hidden = false; msg.classList.add('is-error'); msg.focus(); }
@@ -36,6 +36,7 @@
     body.append('fields[email]', email.value.trim());
     body.append('fields[name]', nome.value.trim());
     var r = form.querySelector('input[name=ruolo]:checked'), ruolo = r ? r.value : 'portiere';
+    if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', eta.value);
     if (f.interesse) body.append('fields[' + f.interesse + ']', 'community · ' + ruolo + (cerca.value ? ' · ' + cerca.value : ''));
     body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
     var ctl = 'AbortController' in w ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, C.requestTimeoutMs || 12000) : null;

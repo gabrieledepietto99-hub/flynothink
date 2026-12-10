@@ -983,3 +983,14 @@ body{font-size:17px;line-height:1.65}
 @media (max-width:767px){.band-cta{margin:10px 0 0}}
 .faq-cta{margin-top:40px}
 @media (max-width:599px){.need-cta,.faq-cta{width:100%}}
+
+/* V3 · 10/12: pulsante ghost come <button> (prendeva lo sfondo grigio del browser); Per chi è con due azioni senza «oppure» */
+.btn-ghost{background:transparent}
+.aud .aud-sub{font-size:16px;font-weight:600;text-decoration:none;color:var(--blue-ink);text-align:left}
+.aud .aud-sub::after{content:"\00a0›"}
+.aud .aud-sub:hover{text-decoration:underline;color:var(--blue-ink)}
+.aud:first-child .aud-sub{color:var(--blue-soft)}
+.aud:first-child .aud-sub:hover{color:var(--blue-soft)}
+.aud .aud-btn{font-weight:600}
+.aud .aud-sub{margin-top:2px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
+.pillar-cta{align-self:flex-start;text-align:left}
