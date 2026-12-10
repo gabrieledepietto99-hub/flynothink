@@ -384,11 +384,19 @@
           <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
           <p class="err" id="e-email" hidden></p>
         </div>
-        <div class="check">
-          <input type="checkbox" id="f-adulto" name="adulto" aria-describedby="e-adulto">
-          <label for="f-adulto">Ho almeno 18 anni.</label>
+        <div class="field">
+          <label for="f-adulto">La tua fascia d'età</label>
+          <select id="f-adulto" name="eta" required aria-describedby="e-adulto">
+            <option value="">Scegli…</option>
+            <option value="meno-18">Meno di 18 anni</option>
+            <option value="18-20">18–20 anni</option>
+            <option value="21-24">21–24 anni</option>
+            <option value="25-29">25–29 anni</option>
+            <option value="30-34">30–34 anni</option>
+            <option value="35+">35 anni e oltre</option>
+          </select>
+          <p class="err" id="e-adulto" hidden></p>
         </div>
-        <p class="err" id="e-adulto" hidden></p>
         <p class="minor-hint">Hai meno di 18 anni? Apri la scheda <button type="button" class="inline-link" data-tab-go="genitore">Sono minorenne o genitore</button> e compilala insieme a un genitore.</p>
       </div>
 

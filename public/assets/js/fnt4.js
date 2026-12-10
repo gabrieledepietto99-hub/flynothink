@@ -104,7 +104,7 @@
     if (mode === 'portiere') {
       e = checkName(nome.value); setErr('e-nome', e, nome); if (e) errs.push(nome);
       e = checkMail(email.value); setErr('e-email', e, email); if (e) errs.push(email);
-      e = adulto.checked ? '' : 'Per iscriverti da solo devi avere almeno 18 anni. Se sei più giovane, chiedi a un genitore.'; setErr('e-adulto', e, adulto); if (e) errs.push(adulto);
+      e = !adulto.value ? 'Scegli la tua fascia d\'età.' : (adulto.value === 'meno-18' ? 'Sotto i 18 anni la richiesta la fa un genitore: apri la scheda «Sono minorenne o genitore».' : ''); setErr('e-adulto', e, adulto); if (e) errs.push(adulto);
     } else {
       e = gFiglio.value.trim() ? (gFiglio.value.trim().length < 2 ? 'Il nome sembra troppo corto.' : '') : 'Inserisci il nome di tuo figlio o tua figlia.'; setErr('e-gfiglio', e, gFiglio); if (e) errs.push(gFiglio);
       e = gEta.value ? '' : 'Seleziona l\'età.'; setErr('e-geta', e, gEta); if (e) errs.push(gEta);
@@ -123,7 +123,7 @@
     var body = new URLSearchParams();
     body.append('fields[email]', (parent ? gEmail : email).value.trim());
     body.append('fields[name]', (parent ? gNome : nome).value.trim());
-    if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', parent ? gEta.value : '18+');
+    if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', parent ? gEta.value : adulto.value);
     if (f.compilatoDa) body.append('fields[' + f.compilatoDa + ']', parent ? 'genitore' : 'portiere');
     if (parent && f.nomeFiglio) body.append('fields[' + f.nomeFiglio + ']', gFiglio.value.trim());
     if (f.promo) body.append('fields[' + f.promo + ']', promo.checked ? 'si' : 'no');
