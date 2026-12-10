@@ -895,3 +895,4 @@ body{font-size:17px;line-height:1.65}
   #progetto h2{font-size:clamp(40px,4.2vw,60px)}
   .need-body .manca{margin-top:8px}
 }
+.story-text .story-cta{margin-top:32px}
