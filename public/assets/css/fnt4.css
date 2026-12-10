@@ -831,3 +831,47 @@ body{font-size:17px;line-height:1.65}
   .hero-side>*:nth-child(2){animation-delay:.42s}.hero-side>*:nth-child(3){animation-delay:.52s}.hero-side>*:nth-child(4){animation-delay:.62s}
   @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
+/* sezione 2 · il bisogno: fondo appena più caldo del bianco, gerarchia dei caratteri più chiara */
+#progetto{position:relative;background:linear-gradient(180deg,#EEF2F9 0%,#E5ECF7 100%);overflow:hidden}
+#progetto::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(45deg,rgba(10,103,194,.06) 0 1px,transparent 1px 24px),repeating-linear-gradient(-45deg,rgba(10,103,194,.06) 0 1px,transparent 1px 24px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%)}
+#progetto .wrap{position:relative}
+#progetto h2{font-size:clamp(34px,5vw,64px);line-height:1.04}
+#progetto .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--muted);margin-top:24px;max-width:60ch}
+#progetto .manca{font-size:clamp(17px,1.5vw,19px);margin-top:36px}
+#progetto .nonsempre li{font-size:clamp(19px,1.9vw,23px);line-height:1.4;padding:12px 0 12px 28px}
+#progetto .soli{font-size:clamp(24px,2.6vw,34px);margin-top:44px}
+#progetto .statement{font-size:clamp(26px,3.2vw,42px);line-height:1.12;letter-spacing:-.03em;color:var(--blue-ink);margin-top:40px}
+
+/* ===================== V3 ===================== */
+/* come funziona: tre bisogni con icona */
+#come{background:linear-gradient(180deg,var(--mist) 0%,#EEF2F9 100%)}
+.answer{position:relative;border-top:0;padding:28px 26px 30px;box-shadow:0 1px 0 rgba(11,16,32,.04),0 12px 32px rgba(5,20,43,.06)}
+.answer-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(58,166,255,.12);color:var(--blue-ink);margin-bottom:18px}
+.answer-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.answer-need{font-size:13px}
+.answer h3::after{content:"";display:block;width:32px;height:2px;background:var(--blue);margin-top:14px;border-radius:2px}
+/* la Start Call in quattro passi: linea del tempo */
+.steps-line{position:relative;gap:0;counter-reset:none}
+.steps-line .step{background:none;box-shadow:none;border-radius:0;padding:0 0 28px 56px;position:relative;display:block}
+.steps-line .step::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue),rgba(58,166,255,.15))}
+.steps-line .step:last-child::before{display:none}
+.steps-line .step-n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--blue);color:var(--blue-ink);font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(58,166,255,.25)}
+.steps-line .step h3{margin-top:6px}
+.steps-line .step p:not(.step-n){margin-top:6px}
+@media (min-width:1040px){
+  .steps-line{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .steps-line .step{padding:60px 0 0;text-align:left}
+  .steps-line .step::before{left:48px;right:-24px;top:19px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,var(--blue),rgba(58,166,255,.15))}
+  .steps-line .step h3{margin-top:0}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.steps-line .step:hover{transform:none;box-shadow:none}.steps-line .step:hover .step-n{background:var(--blue);color:var(--ink)}}
+/* la linea si disegna quando la sezione entra */
+@media (prefers-reduced-motion:no-preference){
+  .js-motion .steps-line .step.pre::before{transform:scaleY(0)}
+  .steps-line .step::before{transform-origin:top;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+  @media (min-width:1040px){.js-motion .steps-line .step.pre::before{transform:scaleX(0)}.steps-line .step::before{transform-origin:left}}
+}
+/* perché FNT: stesso fondo dell'ufficiale */
+.need{padding:var(--sec) 0}
