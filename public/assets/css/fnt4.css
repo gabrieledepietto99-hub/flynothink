@@ -967,3 +967,19 @@ body{font-size:17px;line-height:1.65}
 #dopo.after .note{color:var(--on-ink-muted)}
 .j-dot{background:var(--blue)}
 @media (max-width:599px){.wk{aspect-ratio:1/1.8;border-radius:6px;padding-bottom:0}.wk span{display:none}.wk.is-meet::before{top:50%;margin-top:-5px;width:10px;height:10px;margin-left:-5px}.weeks{gap:4px}}
+
+/* inviti alla community */
+.answer-cta{margin-top:16px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--blue-ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.answer-cta::after{content:"\00a0›"}
+.perchi-note{margin-top:24px;font-size:14px;color:var(--muted);text-align:center;max-width:60ch;margin-left:auto;margin-right:auto}
+.aud .aud-sub{margin-top:10px}
+.aud:first-child .aud-sub{color:var(--on-ink-muted)}
+.aud:first-child .aud-sub:hover{color:#fff}
+/* telefono: le schede di «Cosa ho imparato» stanno in uno scorrimento laterale, quindi niente comparsa (altrimenti restano invisibili fuori schermo) */
+@media (max-width:859px){.js-motion .learn.rv.pre{opacity:1;transform:none;filter:none}}
+.need-cta{margin-top:32px}
+.band-cap{flex-wrap:wrap;align-items:center}
+.band-cta{margin-left:8px}
+@media (max-width:767px){.band-cta{margin:10px 0 0}}
+.faq-cta{margin-top:40px}
+@media (max-width:599px){.need-cta,.faq-cta{width:100%}}
