@@ -317,8 +317,11 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow eyebrow-light rv">La visione</p>
-      <h2 id="pilastri-title" class="h-xl rv">Tre pilastri. Un unico obiettivo: dare valore al portiere.</h2>
-      <p class="lead pillars-lead rv">Un punto di riferimento per i portieri, che mette al centro ascolto, valorizzazione, confronto e sostegno continuo. Stiamo costruendo uno spazio in cui ogni portiere possa sentirsi considerato, condividere la propria esperienza e trovare nuove opportunità di confronto.</p>
+      <h2 id="pilastri-title" class="h-xl rv pil-title"><span>Tre pilastri.</span> <span class="soft-light">Un unico obiettivo: dare valore al portiere.</span></h2>
+      <div class="pil-lines rv">
+        <p>Un punto di riferimento per i portieri, che mette al centro ascolto, valorizzazione, confronto e sostegno continuo.</p>
+        <p>Stiamo costruendo uno spazio in cui ogni portiere possa sentirsi considerato, condividere la propria esperienza e trovare nuove opportunità di confronto.</p>
+      </div>
     </div>
     <ol class="pillars">
       <li class="pillar rv">
@@ -365,7 +368,12 @@
     <div class="join-text">
       <p class="eyebrow eyebrow-light rv">Fase di test · posti limitati</p>
       <h2 id="form-title" class="h-xl rv">Il primo passo è una Start Call. <span class="soft-light">30 minuti, online.</span></h2>
-      <p class="lead rv">Bastano nome ed email. Subito dopo puoi scegliere giorno e ora della chiamata.</p>
+      <p class="lead rv">Bastano pochi dati: nome, email e fascia d'età. Subito dopo scegli tu giorno e ora.</p>
+      <ol class="join-flow rv" aria-label="Come si arriva alla Start Call">
+        <li><span class="jf-n">1</span><div><p class="jf-t">Compili il modulo</p><p>Meno di un minuto.</p></div></li>
+        <li><span class="jf-n">2</span><div><p class="jf-t">Scegli giorno e ora</p><p>Dal calendario, subito dopo l'invio.</p></div></li>
+        <li><span class="jf-n">3</span><div><p class="jf-t">Ci sentiamo</p><p>30 minuti online, poi ricevi un breve resoconto scritto.</p></div></li>
+      </ol>
     </div>
     <form class="form" id="lead-form" novalidate>
       <div class="tabs" role="tablist" aria-label="Chi compila il modulo">
@@ -389,11 +397,11 @@
           <select id="f-adulto" name="eta" required aria-describedby="e-adulto">
             <option value="">Scegli…</option>
             <option value="meno-18">Meno di 18 anni</option>
-            <option value="18-20">18–20 anni</option>
-            <option value="21-24">21–24 anni</option>
-            <option value="25-29">25–29 anni</option>
-            <option value="30-34">30–34 anni</option>
-            <option value="35+">35 anni e oltre</option>
+            <option value="18-24">18–24 anni</option>
+            <option value="25-34">25–34 anni</option>
+            <option value="35-44">35–44 anni</option>
+            <option value="45-54">45–54 anni</option>
+            <option value="55+">55 anni e oltre</option>
           </select>
           <p class="err" id="e-adulto" hidden></p>
         </div>
@@ -488,7 +496,7 @@
       </div>
 
       <div class="form-common" data-form-common>
-        <div class="check">
+        <div class="check check-soft">
           <input type="checkbox" id="f-promo" name="promo">
           <label for="f-promo">Facoltativo: acconsento a ricevere via email anche comunicazioni promozionali sui servizi e sulle iniziative di FlyNoThink. Posso revocare il consenso in qualsiasi momento.</label>
         </div>
@@ -498,7 +506,7 @@
           <input id="f-sito" name="sito" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <p class="privacy">Usiamo il tuo nome e la tua email per contattarti, fissare la Start Call e inviarti gli aggiornamenti su FlyNoThink. Puoi smettere di riceverli dal link in fondo a ogni email. Leggi l’<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="privacy">Usiamo i dati del modulo per contattarti, fissare la Start Call e inviarti gli aggiornamenti su FlyNoThink. Puoi smettere di riceverli dal link in fondo a ogni email. Leggi l’<a href="https://www.iubenda.com/privacy-policy/66588632" target="_blank" rel="noopener">informativa privacy</a>.</p>
 
         <button class="btn btn-blue btn-full" type="submit" data-submit disabled>
           <span data-submit-label>Richiedi la Start Call</span><span class="spin" data-spinner hidden aria-hidden="true"></span>
