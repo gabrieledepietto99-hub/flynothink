@@ -1073,3 +1073,12 @@ body{font-size:17px;line-height:1.65}
 .minor-ok{background:#fff;border-radius:12px;padding:16px;color:var(--text)}
 .minor-ok .comm-ok-t{font-weight:600}
 .minor-ok p+p{color:var(--muted)}
+/* 10/12 · pagina di ringraziamento: invito alla community sotto la prenotazione */
+.ty-comm-cta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;margin-top:16px;padding:18px 22px;border-radius:var(--radius);border:1px solid var(--ink-line);background:rgba(226,232,255,.04);color:var(--on-ink);text-decoration:none;transition:border-color .3s,background .3s}
+.ty-comm-cta:hover{border-color:rgba(58,166,255,.6);background:rgba(58,166,255,.08)}
+.tcc-k{grid-column:1;font-size:13px;font-weight:600;color:var(--blue-soft)}
+.tcc-t{grid-column:1;font-weight:600;font-size:17px}
+.ty-comm-cta svg{grid-column:2;grid-row:1 / span 2;width:22px;height:22px;fill:none;stroke:var(--blue-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:tccBob 1.8s ease-in-out infinite}
+@keyframes tccBob{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.ty-comm-cta svg{animation:none}}
+.ty-comm{scroll-margin-top:24px}
