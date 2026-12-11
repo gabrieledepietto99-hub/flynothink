@@ -1146,3 +1146,10 @@ body{font-size:17px;line-height:1.65}
   .ai-tag{top:auto;bottom:18px;right:var(--gutter)}
 }
 @media (min-width:1500px){.hero-photo{width:min(56vw,108svh)}.hero-main{max-width:none}.hero-side{max-width:560px}}
+
+/* 11/12/2026 · «Non sono un robot» del modulo community (reCAPTCHA richiesto da MailerLite) */
+.comm-captcha{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+.comm-captcha-box{min-height:78px;max-width:100%;overflow:hidden}
+.comm-captcha-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+.comm-captcha-note a{color:var(--blue-ink)}
+@media (max-width:360px){.comm-captcha-box{transform:scale(.9);transform-origin:0 0}}
