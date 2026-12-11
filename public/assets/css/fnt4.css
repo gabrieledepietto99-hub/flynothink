@@ -1146,3 +1146,96 @@ body{font-size:17px;line-height:1.65}
   .ai-tag{top:auto;bottom:18px;right:var(--gutter)}
 }
 @media (min-width:1500px){.hero-photo{width:min(56vw,108svh)}.hero-main{max-width:none}.hero-side{max-width:560px}}
+
+/* 11/12/2026 · «Non sono un robot» del modulo community (reCAPTCHA richiesto da MailerLite) */
+.comm-captcha{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+.comm-captcha-box{min-height:78px;max-width:100%;overflow:hidden}
+.comm-captcha-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+.comm-captcha-note a{color:var(--blue-ink)}
+@media (max-width:360px){.comm-captcha-box{transform:scale(.9);transform-origin:0 0}}
+
+/* ============ 11/12 · PROVA hero «la porta»: foto dentro una porta, testo a sinistra ============ */
+.hero-v5{min-height:auto;display:block;justify-content:initial;padding:96px 0 clamp(40px,7vh,72px);background:
+  radial-gradient(60% 55% at 78% 42%,rgba(58,166,255,.16),rgba(58,166,255,0) 70%),
+  radial-gradient(40% 40% at 8% 100%,rgba(58,166,255,.07),rgba(58,166,255,0) 70%),var(--ink)}
+.hero-v5::after{display:none}
+.hero-grid{display:flex;flex-direction:column-reverse;gap:30px}
+.hero-kick{display:inline-flex;align-items:center;gap:10px;font-family:"Geist",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:18px}
+.hero-kick-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(58,166,255,.18)}
+.hero-v5 .hero-title{font-size:clamp(46px,12vw,64px);text-shadow:none;max-width:none}
+.hero-v5 .hero-lead{font-size:18px;margin-top:18px;color:rgba(244,246,251,.9)}
+.hero-v5 .hero-side{display:flex;flex-direction:column;margin-top:0;padding-top:0;border-top:0}
+.hero-v5 .cta-row{margin-top:24px}
+/* la porta: due pali e la traversa attorno alla foto, la rete dietro */
+.hero-goal{position:relative;margin:0;padding:12px 12px 0}
+.hero-goal-frame{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:800/700;background:var(--ink-2);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.hero-goal::before{content:"";position:absolute;inset:0 0 -1px 0;border:5px solid rgba(244,246,251,.92);border-bottom:0;border-radius:28px 28px 0 0;pointer-events:none;z-index:2}
+.hero-goal::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-1px;height:2px;background:linear-gradient(90deg,rgba(244,246,251,0),rgba(244,246,251,.5) 12%,rgba(244,246,251,.5) 88%,rgba(244,246,251,0));z-index:2}
+.hero-goal-net{position:absolute;inset:-14px -14px 0 -14px;border-radius:34px 34px 0 0;opacity:.5;z-index:-1;
+  background:repeating-linear-gradient(45deg,rgba(244,246,251,.07) 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,rgba(244,246,251,.07) 0 1px,transparent 1px 16px);
+  -webkit-mask:linear-gradient(180deg,#000 30%,transparent);mask:linear-gradient(180deg,#000 30%,transparent)}
+.hero-pic,.hero-pic img{display:block;width:100%;height:100%}
+.hero-pic img{object-fit:cover;object-position:50% 12%}
+.hero-ai{position:absolute;right:10px;bottom:10px;font-size:10.5px;line-height:1;color:rgba(244,246,251,.85);background:rgba(5,20,43,.55);padding:5px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.hero-chip{position:absolute;left:24px;bottom:-18px;z-index:3;display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px 10px 14px;border-radius:999px;background:var(--on-ink);color:var(--ink);font-size:14px;line-height:1;box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
+.hero-chip strong{font-weight:700}
+.hero-chip-dot{width:9px;height:9px;border-radius:50%;background:#2BD576;box-shadow:0 0 0 4px rgba(43,213,118,.2)}
+@media (max-width:767px){
+  .hero-v5{padding-top:78px}
+  .hero-goal-frame{aspect-ratio:1/0.98}
+  .hero-grid{gap:44px}
+  .hero-v5 .cta-row .btn{flex:1 1 100%}
+}
+@media (min-width:960px){
+  .hero-v5{min-height:100svh;display:flex;align-items:center;padding:110px 0 clamp(48px,8vh,88px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,96px)}
+  .hero-v5 .hero-main,.hero-v5 .hero-side{max-width:none}
+  .hero-v5 .hero-title{font-size:clamp(54px,5.4vw,86px)}
+  .hero-v5 .hero-lead{font-size:clamp(19px,1.35vw,22px);max-width:30em}
+  .hero-v5 .cta-row{flex-wrap:wrap}
+  .hero-goal{padding:16px 16px 0;max-width:min(560px,72svh);justify-self:end;width:100%}
+  .hero-goal-frame{aspect-ratio:1/1.02;border-radius:24px}
+  .hero-goal::before{border-width:6px;border-radius:32px 32px 0 0}
+  .hero-chip{left:-28px;bottom:32px;font-size:15px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-goal{animation:heroIn 1.1s cubic-bezier(.2,.7,.2,1) .1s both}
+  .hero-kick{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-chip{animation:chipIn .7s cubic-bezier(.2,.9,.3,1.2) .9s both}
+  @keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+}
+/* prova hero «la porta»: correzioni */
+.hero-v5 .hero-side{align-items:stretch}
+.hero-v5 .cta-row{justify-content:flex-start}
+@media (min-width:960px){.hero-v5{flex-direction:column;justify-content:center;align-items:stretch}.hero-v5 .hero-grid{width:100%}}
+@media (max-width:767px){
+  .hero-goal-frame{aspect-ratio:1/0.82}
+  .hero-pic img{object-position:50% 30%}
+  .hero-ai{bottom:auto;top:10px}
+  .hero-grid{gap:40px}
+  .hero-v5 .hero-title{font-size:clamp(44px,12.4vw,60px)}
+  .hero-v5 .hero-lead{font-size:17px}
+}
+@media (max-width:767px){.hero-ai{top:8px;right:auto;left:8px;font-size:9.5px;padding:4px 6px}}
+/* 11/12 · PROVA hero immersiva: luce che segue il cursore, porta che si inclina, pali che si accendono */
+.hero-v5{--mx:50%;--my:40%}
+.hero-v5.fx-on::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(58,166,255,.16),rgba(58,166,255,.05) 40%,transparent 70%)}
+.hero-v5 .hero-grid{position:relative;z-index:1}
+.hero-v5.fx-on .hero-goal{--near:0;perspective:1100px}
+.hero-v5.fx-on .hero-goal-frame,.hero-v5.fx-on .hero-goal::before{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+.hero-v5.fx-on .hero-goal::before{border-color:rgba(244,246,251,calc(.82 + var(--near) * .18));
+  box-shadow:0 0 calc(var(--near) * 28px) calc(var(--near) * 2px) rgba(58,166,255,calc(var(--near) * .75)),inset 0 0 calc(var(--near) * 18px) rgba(58,166,255,calc(var(--near) * .45))}
+.hero-v5.fx-on .hero-goal-frame::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,calc(.18 + var(--near) * .32)),transparent 65%)}
+.hero-v5.fx-on .hero-goal-net{transform:translate(calc((var(--gx,50%) - 50%) * -.06),calc((var(--gy,50%) - 50%) * -.06));opacity:calc(.45 + var(--near) * .45)}
+.hero-v5.fx-on .hero-chip{transform:translate3d(calc((var(--gx,50%) - 50%) * .08),calc((var(--gy,50%) - 50%) * .06),0)}
+.hero-v5.fx-on .hero-goal-frame{box-shadow:0 30px 80px -30px rgba(0,0,0,.6),0 0 calc(var(--near) * 60px) rgba(58,166,255,calc(var(--near) * .25))}
+/* senza mouse (telefono): i pali «respirano» piano, una volta ogni 4 secondi */
+@media (hover:none),(pointer:coarse){
+  @media (prefers-reduced-motion:no-preference){
+    .hero-goal::before{animation:postGlow 4s ease-in-out 1.6s infinite}
+    @keyframes postGlow{0%,100%{box-shadow:0 0 0 rgba(58,166,255,0)}50%{box-shadow:0 0 22px 1px rgba(58,166,255,.55)}}
+  }
+}
+.hero-v5.fx-on .hero-chip{animation-fill-mode:backwards}

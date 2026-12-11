@@ -1,11 +1,23 @@
 /* FNT · richiesta di entrare nella community (finestra della landing, scheda genitori del modulo, pagina di ringraziamento).
    Ogni blocco [data-comm] ha i suoi campi: nome, email, eta, cerca, ruolo (scelta o fisso con data-ruolo), sito (trappola).
    Invia al modulo MailerLite indicato in config.js (communityFormId se presente, altrimenti il modulo principale),
-   con «fascia_eta» e «interesse» = community · ruolo · cosa cerca. */
+   con «fascia_eta» e «interesse» = community · ruolo · cosa cerca.
+   Se config.js indica communityRecaptchaKey, ogni blocco mostra il «Non sono un robot» di Google (richiesto dal modulo MailerLite):
+   lo script di Google si carica solo quando la persona inizia a compilare. */
 (function (w, d) {
   var C = w.FNT_CONFIG || {}, ml = C.mailerlite || {}, f = ml.fields || {};
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var pre = null;
+  var RC_KEY = ml.communityFormId ? ml.communityRecaptchaKey : null, rcState = 0, rcQueue = [];
+  function rcLoad(cb) {
+    if (rcState === 2) return cb();
+    rcQueue.push(cb); if (rcState === 1) return; rcState = 1;
+    w.fntRcReady = function () { rcState = 2; var q = rcQueue; rcQueue = []; q.forEach(function (f) { f(); }); };
+    var s = d.createElement('script'); s.async = true; s.defer = true;
+    s.src = 'https://www.google.com/recaptcha/api.js?onload=fntRcReady&render=explicit&hl=it';
+    s.onerror = function () { rcState = 0; };
+    d.head.appendChild(s);
+  }
   try { pre = JSON.parse(sessionStorage.getItem('fnt_lead') || 'null'); } catch (e) {}
 
   function init(root) {
@@ -15,6 +27,26 @@
     var ok = root.parentNode.querySelector('[data-comm-ok]');
     if (!nome || !email || !eta || !btn) return;
     var LABEL = label.textContent, busy = false, touched = false;
+
+    var rc = null, rcId = null, rcErr = null;
+    if (RC_KEY) {
+      var uid = 'rc-' + Math.random().toString(36).slice(2, 8);
+      rc = d.createElement('div'); rc.className = 'comm-captcha';
+      rc.innerHTML = '<div class="comm-captcha-box" aria-describedby="' + uid + '"></div><p class="err" id="' + uid + '" hidden></p>' +
+        '<p class="comm-captcha-note">Contro gli invii automatici usiamo Google reCAPTCHA (<a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">privacy</a> e <a href="https://policies.google.com/terms?hl=it" target="_blank" rel="noopener">termini</a> di Google).</p>';
+      btn.parentNode.insertBefore(rc, btn);
+      rcErr = rc.querySelector('.err');
+      var render = function () {
+        if (rcId !== null || !w.grecaptcha) return;
+        rcId = w.grecaptcha.render(rc.querySelector('.comm-captcha-box'), { sitekey: RC_KEY, callback: function () { rcErr.hidden = true; } });
+      };
+      var start = function () { rcLoad(render); };
+      ['focusin', 'pointerdown', 'click', 'input', 'change', 'keydown'].forEach(function (ev) { root.addEventListener(ev, start); });
+      d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-comm]')) start(); });
+      if ('IntersectionObserver' in w) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }); io.observe(btn); }
+    }
+    function rcToken() { return (rc && rcId !== null && w.grecaptcha) ? w.grecaptcha.getResponse(rcId) : ''; }
+    function rcReset() { if (rc && rcId !== null && w.grecaptcha) w.grecaptcha.reset(rcId); }
 
     if (pre) { if (pre.nome && !nome.value) nome.value = pre.nome; if (pre.email && !email.value) email.value = pre.email; }
 
@@ -45,6 +77,7 @@
       var r = q('input[name=ruolo]:checked'), ruolo = r ? r.value : (root.getAttribute('data-ruolo') || 'portiere');
       if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', eta.value);
       if (f.interesse) body.append('fields[' + f.interesse + ']', 'community · ' + ruolo + (cerca && cerca.value ? ' · ' + cerca.value : ''));
+      if (RC_KEY) body.append('g-recaptcha-response', rcToken());
       body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
       var ctl = 'AbortController' in w ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, C.requestTimeoutMs || 12000) : null;
       return fetch('https://assets.mailerlite.com/jsonp/' + ml.accountId + '/forms/' + formId + '/subscribe',
@@ -60,9 +93,14 @@
       touched = true; msg.hidden = true;
       var errs = validate(); if (errs.length) { errs[0].focus(); return; }
       if (trap && trap.value) { done(); return; }
+      if (RC_KEY && !rcToken()) {
+        rcLoad(function () {});
+        rcErr.textContent = rcState === 2 ? 'Spunta «Non sono un robot» qui sopra.' : 'Un attimo: sto caricando la verifica «Non sono un robot». Spuntala e riprova.';
+        rcErr.hidden = false; (rc.querySelector('iframe') || btn).focus(); return;
+      }
       if (C.submitEnabled !== true) { show('Anteprima: invio disattivato, nessun dato inviato.'); return; }
       busyOn(true);
-      send().then(done).catch(function () { busyOn(false); show('Non siamo riusciti a registrare la richiesta. Riprova tra poco oppure scrivici a flynothink@gmail.com.'); });
+      send().then(done).catch(function () { busyOn(false); rcReset(); show('Non siamo riusciti a registrare la richiesta. Riprova tra poco oppure scrivici a flynothink@gmail.com.'); });
     }
     if (root.tagName === 'FORM') root.addEventListener('submit', submit);
     else {
