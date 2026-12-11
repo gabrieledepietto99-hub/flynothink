@@ -14,6 +14,7 @@ window.FNT_CONFIG = Object.freeze({
     // Tra virgolette di proposito: il formId ha 18 cifre e come numero JavaScript perderebbe le ultime cifre.
     accountId: '2722839',
     formId: '201751821070370540',     // modulo embedded «FNT Landing», gruppo «FNT · Lista d'attesa», double opt-in attivo
+    communityFormId: '206495419207780067',   // 11/12/2026: modulo «FNT Community», gruppo «FNT · Community», double opt-in attivo
     // Nomi dei campi personalizzati in MailerLite (Subscribers → Fields). null = campo non ancora creato: non viene inviato.
     fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: 'compilato_da', nomeFiglio: 'nome_figlio', promo: 'consenso_promozionale' })
   }),
