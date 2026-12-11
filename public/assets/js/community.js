@@ -41,7 +41,8 @@
         rcId = w.grecaptcha.render(rc.querySelector('.comm-captcha-box'), { sitekey: RC_KEY, callback: function () { rcErr.hidden = true; } });
       };
       var start = function () { rcLoad(render); };
-      root.addEventListener('focusin', start); root.addEventListener('pointerdown', start);
+      ['focusin', 'pointerdown', 'click', 'input', 'change', 'keydown'].forEach(function (ev) { root.addEventListener(ev, start); });
+      d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-comm]')) start(); });
       if ('IntersectionObserver' in w) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }); io.observe(btn); }
     }
     function rcToken() { return (rc && rcId !== null && w.grecaptcha) ? w.grecaptcha.getResponse(rcId) : ''; }
