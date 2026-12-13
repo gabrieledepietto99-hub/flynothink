@@ -18,7 +18,9 @@ window.FNT_CONFIG = Object.freeze({
     // 11/12/2026: il modulo «FNT Community» ha il reCAPTCHA di MailerLite attivo: questa è la chiave pubblica del suo widget (dal codice embedded del modulo).
     communityRecaptchaKey: '6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD',
     // Nomi dei campi personalizzati in MailerLite (Subscribers → Fields). null = campo non ancora creato: non viene inviato.
-    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: 'compilato_da', nomeFiglio: 'nome_figlio', promo: 'consenso_promozionale' })
+    fields: Object.freeze({ fasciaEta: 'fascia_eta', interesse: 'interesse', compilatoDa: 'compilato_da', nomeFiglio: 'nome_figlio', promo: 'consenso_promozionale',
+      // 13/12/2026: campi solo della community, così non sovrascrivono quelli della Start Call
+      commRuolo: 'community_ruolo', commCerca: 'community_cerca', commEta: 'community_fascia_eta' })
   }),
   // FNT 4.0 (anteprima, 21/11/2026): invio spento finché i campi qui sopra non esistono in MailerLite
   // e non è validato il percorso per i minorenni. Con false il modulo verifica i dati ma non invia nulla.
