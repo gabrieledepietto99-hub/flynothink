@@ -1,7 +1,8 @@
 /* FNT · richiesta di entrare nella community (finestra della landing, scheda genitori del modulo, pagina di ringraziamento).
    Ogni blocco [data-comm] ha i suoi campi: nome, email, eta, cerca, ruolo (scelta o fisso con data-ruolo), sito (trappola).
    Invia al modulo MailerLite indicato in config.js (communityFormId se presente, altrimenti il modulo principale),
-   con «fascia_eta» e «interesse» = community · ruolo · cosa cerca.
+   nei campi solo della community: «community_ruolo», «community_cerca», «community_fascia_eta»
+   (non tocca fascia_eta / interesse / compilato_da, che restano quelli della Start Call).
    Se config.js indica communityRecaptchaKey, ogni blocco mostra il «Non sono un robot» di Google (richiesto dal modulo MailerLite):
    lo script di Google si carica solo quando la persona inizia a compilare. */
 (function (w, d) {
@@ -75,8 +76,10 @@
       body.append('fields[email]', email.value.trim());
       body.append('fields[name]', nome.value.trim());
       var r = q('input[name=ruolo]:checked'), ruolo = r ? r.value : (root.getAttribute('data-ruolo') || 'portiere');
-      if (f.fasciaEta) body.append('fields[' + f.fasciaEta + ']', eta.value);
-      if (f.interesse) body.append('fields[' + f.interesse + ']', 'community · ' + ruolo + (cerca && cerca.value ? ' · ' + cerca.value : ''));
+      var cercaTxt = (cerca && cerca.value && cerca.selectedIndex > -1) ? cerca.options[cerca.selectedIndex].text.trim() : '';
+      if (f.commRuolo) body.append('fields[' + f.commRuolo + ']', ruolo);
+      if (f.commCerca) body.append('fields[' + f.commCerca + ']', cercaTxt);
+      if (f.commEta) body.append('fields[' + f.commEta + ']', eta.value);
       if (RC_KEY) body.append('g-recaptcha-response', rcToken());
       body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('ajax', '1');
       var ctl = 'AbortController' in w ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, C.requestTimeoutMs || 12000) : null;
