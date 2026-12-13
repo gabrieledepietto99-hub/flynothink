@@ -159,7 +159,7 @@
         try { var par = mode === 'genitore'; sessionStorage.setItem('fnt_lead', JSON.stringify({ nome: (par ? gNome : nome).value.trim(), email: (par ? gEmail : email).value.trim() })); } catch (e) {}
         w.location.assign(C.successUrl || 'grazie.html');
       })
-      .catch(function () { setBusy(false); show('Non siamo riusciti a completare l\'iscrizione. Riprova tra poco oppure scrivici a fnt@flynothink.it.', true); });
+      .catch(function () { setBusy(false); show('Non siamo riusciti a completare l\'iscrizione. Riprova tra poco oppure scrivici a flynothink@gmail.com.', true); });
   });
 
   select('portiere');

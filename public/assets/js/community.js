@@ -103,7 +103,7 @@
       }
       if (C.submitEnabled !== true) { show('Anteprima: invio disattivato, nessun dato inviato.'); return; }
       busyOn(true);
-      send().then(done).catch(function () { busyOn(false); rcReset(); show('Non siamo riusciti a registrare la richiesta. Riprova tra poco oppure scrivici a fnt@flynothink.it.'); });
+      send().then(done).catch(function () { busyOn(false); rcReset(); show('Non siamo riusciti a registrare la richiesta. Riprova tra poco oppure scrivici a flynothink@gmail.com.'); });
     }
     if (root.tagName === 'FORM') root.addEventListener('submit', submit);
     else {
